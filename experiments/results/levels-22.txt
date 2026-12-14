@@ -1,0 +1,14 @@
+{
+  K: 22,
+  T: 510,
+  base: 12,
+  mod: 1,
+  part: 0,
+  seeds: 336,
+  roots: 9144,
+  raw: 197021008,
+  kept: 170348775,
+  end: 353,
+  live: 0
+}
+time 10.152

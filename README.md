@@ -8,6 +8,7 @@
 - [All 600 pages of research notes](notes/README.md) · [Opening pages](notes/001-005.md) · [Lean criteria](notes/565-568.md) · [Remaining gap and finite examples](notes/591-593.md) · [Sources](notes/594-600.md).
 - [Lean development](TwinReduction.lean) and [record of the Lean check](Lean_check.txt). Run `lean TwinReduction.lean` from the repository root with the pinned toolchain. Mathlib is unnecessary. The file uses zero-based indexing, so `fuel n j` is the remainder after $j$ subtractions.
 - [Guide to the 30 finite checks](experiments/README.md) with program names, options and interpretation. The largest completed enumeration covered $K=28$. Its [recorded output](experiments/results/levels-28.txt) lists 53,902,880,705 proposed continuations and zero surviving paths at the cutoff. The incomplete run at $K=30$ contributes no result.
+- [Recorded outputs](experiments/results/README.md) and [exploratory archive](archive/README.md). The archive includes 77 earlier programs, chain data and intermediate results. It identifies a superseded pruning rule that can remove admissible branches.
 
 ## The recurrence
 

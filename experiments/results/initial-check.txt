@@ -1,0 +1,24 @@
+n=11  j=27  delta=72  P=60  glide=21  E_n=12
+n=219  j=66  delta=24000  P=24180  glide=23894  E_n=23970
+n=827  j=210  delta=468  P=684288  glide=683250  E_n=468
+bad_endpoints_tested = 3824
+compatible_mixed = 964
+composite_bounds = 19371
+endpoint_at_max = 5444
+events = 171784
+glide_pass = 4999
+incompatible_shifts = 1689
+inputs = 4999
+local_histories = 192
+loss_ge_half = 3
+max_reverse_length = 1244
+modulus = 51975
+new_heights = 10
+one_side_only = 2169
+pairs = 166962
+pell_checks = 171784
+prime_bounds = 152413
+reverse_steps = 5051295
+root_counts = 5226
+square_hb = 3
+OK

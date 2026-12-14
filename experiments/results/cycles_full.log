@@ -1,0 +1,41 @@
+{
+  K: 8,
+  T: 360,
+  usePair: false,
+  end: 56,
+  raw: 18534,
+  visited: 10806,
+  maxW: 2437,
+  live: 0
+}
+{
+  K: 14,
+  T: 360,
+  usePair: false,
+  end: 167,
+  raw: 10179822,
+  visited: 6007279,
+  maxW: 25415,
+  live: 0
+}
+{
+  K: 16,
+  T: 360,
+  usePair: true,
+  end: 136,
+  raw: 1972360,
+  visited: 1096270,
+  maxW: 13327,
+  live: 0
+}
+{
+  K: 22,
+  T: 360,
+  usePair: true,
+  end: 354,
+  raw: 394488219,
+  visited: 217324778,
+  maxW: 122125,
+  live: 0
+}
+OK: all J<=22 excluded on 2..360

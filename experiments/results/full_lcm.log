@@ -1,0 +1,11 @@
+small moduli, roots, terms 16 460 10
+models, kept, positive, shifts, max k, max s 250000 1942 829 104 (961, 991, 31) (996, 997, 692)
+inputs, projected stops, small total LCM 1197 3522 225
+M<=10, sum/K0 [1.798756, 1.799461]
+M<=30, sum/K0 [2.112627, 2.113608]
+M<=50, sum/K0 [2.400221, 2.401455]
+M<=100, sum/K0 [2.588081, 2.589481]
+M<=200, sum/K0 [2.981489, 2.983235]
+M<=500, sum/K0 [3.244451, 3.246429]
+M<=1000, sum/K0 [3.439488, 3.441638]
+OK
