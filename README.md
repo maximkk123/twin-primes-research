@@ -2,6 +2,11 @@
 
 **Research status.** This project has not proved the twin prime conjecture. The main result verified in Lean is a conditional implication. The analytic manuscript and the research notes are working papers and have not undergone independent peer review.
 
+## Reading guide
+
+- [Lean development](TwinReduction.lean) and [record of the Lean check](Lean_check.txt). Run `lean TwinReduction.lean` from the repository root with the pinned toolchain. Mathlib is unnecessary. The file uses zero-based indexing, so `fuel n j` is the remainder after $j$ subtractions.
+- [Guide to the 30 finite checks](experiments/README.md) with program names, options and interpretation. The largest completed enumeration covered $K=28$. Its [recorded output](experiments/results/levels-28.txt) lists 53,902,880,705 proposed continuations and zero surviving paths at the cutoff. The incomplete run at $K=30$ contributes no result.
+
 ## The recurrence
 
 For each integer $n\ge 2$, start with $a_1=n^2-1$. While $a_k>0$, set

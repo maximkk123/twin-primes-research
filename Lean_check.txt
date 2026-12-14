@@ -1,0 +1,24 @@
+Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)
+lean TwinReduction.lean
+Exit code 0
+SHA-256 a224f0ceb1150cd75a2ecdb8a8d25cf815401cedbf9e32170ae9ae7df3b20763
+
+'TwinReduction.finite_example' depends on axioms: [propext]
+'TwinReduction.prime_pair_of_tail' depends on axioms: [propext, Quot.sound]
+'TwinReduction.pair_from_finite_gap' depends on axioms: [propext, Quot.sound]
+'TwinReduction.twins_of_gap' depends on axioms: [propext, Quot.sound]
+'TwinReduction.twins_of_bounds' depends on axioms: [propext, Quot.sound]
+'TwinReduction.centre_even' depends on axioms: [propext, Quot.sound]
+'TwinReduction.window_prime' depends on axioms: [propext, Quot.sound]
+'TwinReduction.pair_from_window' depends on axioms: [propext, Quot.sound]
+'TwinReduction.twins_of_windows' depends on axioms: [propext, Quot.sound]
+'TwinReduction.finite_window_example' depends on axioms: [propext, Quot.sound]
+'TwinReduction.phase_divisor' depends on axioms: [propext, Quot.sound]
+'TwinReduction.rising_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinReduction.height_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinReduction.last_event_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinReduction.pair_from_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinReduction.twins_of_five_elevenths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinReduction.Filtered.prefix_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinReduction.Filtered.finite_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinReduction.twins_of_below_half' depends on axioms: [propext, Classical.choice, Quot.sound]
