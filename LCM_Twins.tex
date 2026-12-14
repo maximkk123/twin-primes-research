@@ -1,0 +1,1751 @@
+% XeLaTeX. Needs amsart, fontspec, CM Unicode, babel, hyperref.
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[no-math]{fontspec}
+\setmainfont{cmun}[Extension=.otf,UprightFont=*rm,BoldFont=*bx,ItalicFont=*ti,BoldItalicFont=*bi]
+\setmonofont{cmuntt.otf}[Scale=MatchLowercase]
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[unicode,bookmarksopen=false,breaklinks=true,hidelinks]{hyperref}
+\hypersetup{pdftitle={Small LCMs in a GCD recurrence and a sufficient condition for twin primes},
+  pdfsubject={Number theory. Partial results}}
+\setlength{\textwidth}{159mm}
+\setlength{\oddsidemargin}{0.4mm}
+\setlength{\evensidemargin}{0.4mm}
+\setlength{\textheight}{237mm}
+\setlength{\topmargin}{-2mm}
+\setlength{\emergencystretch}{1.4em}
+\allowdisplaybreaks[1]
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{openq}[thm]{Open question}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\Var}{Var}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Ee}{\mathbb E}
+\newcommand{\Zz}{\mathbb Z}
+\newcommand{\Nn}{\mathbb N}
+\newcommand{\Rr}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\red}[1]{\overline{#1}}
+\newcommand{\loglogN}{\log\log N}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\card}[1]{\#\{#1\}}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\eph}{\mathrm e}
+\newcommand{\ex}{\mathrm e}
+\newcommand{\jj}{J_0}
+\newcommand{\etr}{\mathrm{e}}
+\newcommand{\coset}{\bmod}
+\newcommand{\qq}{\quad}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\gggstar}{\mathfrak g}
+\newcommand{\leanname}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\urlname}[2]{\href{#1}{\textup{#2}}}
+\begin{document}
+\title[Small LCMs in a GCD recurrence]{Small LCMs in a GCD recurrence\\
+and a sufficient condition for twin primes}
+\date{December 13, 2026}
+\subjclass[2020]{11N36, 11N05, 11B37}
+\keywords{twin primes, GCD recurrence, large sieve, Dirichlet characters}
+\begin{abstract}
+Starting with the remainder $n^2-1$, we successively subtract the
+greatest common divisor of the current remainder and $(n+k)^2-1$.
+We show how the least common multiple of the subtractions over a
+finite interval can yield a pair of primes differing by two.
+For $N<n\le 2N$ and the threshold $N^{3/10}$ we bound the number
+of exceptions up to step $\lfloor n/2-N^{69/100}\rfloor$.
+The proof applies the large sieve to a family of mutually incompatible
+records of the recurrence. It uses a result on the zeros of Dirichlet
+$L$-functions and a finite computation for periodic orbits.
+We obtain a lower bound for the number of inputs on a shorter interval.
+Extending this bound to the required length remains open.
+This paper does not prove the twin prime conjecture.
+\end{abstract}
+\maketitle
+
+\section{The problem and the results}\label{sec:intro}
+
+For an integer $n\ge2$ set $a_1=n^2-1$ and, while $a_k>0$, define
+\begin{equation}\label{eq:rec}
+ t_k=n+k,\qquad d_k=(a_k,t_k^2-1),\qquad a_{k+1}=a_k-d_k .
+\end{equation}
+Parentheses in arithmetic expressions denote the greatest common divisor
+(GCD). Since $1\le d_k\le a_k$, the process terminates.
+Let $T=\min\{k:a_k=0\}$. For integers $H\ge0$ define
+\[
+ D_n(H)=\lcm_{1\le k\le H,\ k<T}d_k,\qquad M(n)=D_n(T-1).
+\]
+The least common multiple (LCM) of the empty set is 1. For the sole
+purpose of computing LCMs we may set $d_k=1$ after termination. Write
+\begin{equation}\label{eq:centre}
+ S_k=\sum_{i<k}(d_i-1),\qquad
+ C_k=t_k+a_k=n^2+n-S_k,\qquad P(n)=C_T=n+T .
+\end{equation}
+The identities for $C_k$ hold for $k\le T$. We seek arbitrarily large
+$n$ for which $P(n)-1$ and $P(n)+1$ are both prime. The smaller members
+of these pairs will then be unbounded as well.
+
+Cloitre \cite{cloitre} discussed related recurrences.
+The initial condition in \eqref{eq:rec} and the formulation in terms
+of the growth of the loss $S_k$ come from the research materials
+\cite{materials}. We study a common modulus that reproduces all the
+subtractions. For any odd $m$ the map
+\begin{equation}\label{eq:map}
+ (a,t)\longmapsto(a-e,t+1)\pmod m,\qquad e=(a,t^2-1,m)
+\end{equation}
+has a finite state space. We call a cycle a \emph{unit cycle} if $e=1$
+throughout, and an \emph{active cycle} otherwise.
+
+Throughout, $N$ tends to infinity through the integers, $L=\log N$,
+and $\Pp_N$ denotes the uniform measure on $N<n\le2N$. Write
+\[
+ \mathcal T_X=\{N<n\le2N:M(n)\le X,\quad
+                       P(n)-1,\ P(n)+1\ \text{both prime}\}.
+\]
+We start with a concrete consequence.
+\begin{thm}\label{th:main}
+Let $X=N^{0.30}$ and $H_n=\lfloor n/2-N^{0.69}\rfloor$. Then
+\begin{equation}\label{eq:main}
+ 0\le \Pp_N\big(D_n(H_n)\le X\big)-\frac{|\mathcal T_X|}{N}
+ \ll \frac{(\log L)^{28}}{L^{22}}+N^{-0.01}L^{10}.
+\end{equation}
+For the same $X,N$ the bound still holds with $D_n(H_n)$ replaced
+by $D_n(N)$ or $M(n)$.
+\end{thm}
+
+\begin{cor}\label{cor:suff}
+A sufficient condition for the infinitude of twin primes is that
+arbitrarily large $N$ satisfy
+\begin{equation}\label{eq:wanted}
+ \card{N<n\le2N:D_n(\lfloor n/2-N^{0.69}\rfloor)\le N^{0.30}}
+       \ \ge\ \frac{N}{L^{21.9}}.
+\end{equation}
+The same lower bound for the full LCM $M(n)$ also suffices.
+\end{cor}
+\begin{proof}
+The right-hand side of \eqref{eq:main} is $o(L^{-21.9})$.
+Thus $\mathcal T_X$ is nonempty for arbitrarily large $N$.
+Monotonicity of the LCM in the number of steps proves the second claim.
+\end{proof}
+
+\noindent\textbf{The remaining problem.}
+The lower bound \eqref{eq:wanted} remains open. The lower bound
+obtained here applies to a substantially shorter interval.
+\begin{thm}\label{th:lower}
+For $H=\lfloor N^{0.2348}\rfloor$ we have
+\begin{equation}\label{eq:lower}
+ \card{N<n\le2N:D_n(H)=1}\gg N/L^2 .
+\end{equation}
+\end{thm}
+By monotonicity, \eqref{eq:lower} gives the same bound if we raise
+the LCM threshold. For a longer interval monotonicity works in the
+opposite direction. Even if there is no jump through step $H$, the
+first later divisor can exceed $X$. Thus the two theorems alone
+do not establish the conjecture.
+
+\subsection{Dependencies}
+Section~\ref{sec:window} gives an elementary criterion for a single
+input. The proof of Theorem~\ref{th:main} has three steps. We first
+bound from below the number of distinct polynomials on an active cycle.
+We then prove an upper bound for a general system of input records.
+Finally, we exclude sufficiently many roots on a long interval.
+The root estimate uses a result on Dirichlet characters
+\cite{grh,mit}. The numerical exponents in \eqref{eq:main} also rely
+on a reproducible finite enumeration. The general formula admits
+an elementary version without enumeration. We prove
+Theorem~\ref{th:lower} separately towards the end of the paper.
+The Lean formalization covers the specified arithmetic implications.
+We present the analytic estimates as conventional mathematical arguments.
+
+\section{How many unit steps suffice?}\label{sec:window}
+
+The center $C_1=n(n+1)$ is even. If $C_k$ is even, then $a_k$ and $t_k$
+have the same parity, so $d_k$ is odd. The identity
+$C_{k+1}=C_k+1-d_k$ completes the induction.
+Moreover,
+\[
+ d_k=(a_k,C_k^2-1).
+\]
+If both $C_k\pm1$ are prime, then $0<a_k<C_k-1$, and all subsequent
+subtractions up to termination equal 1. Conversely, a sufficiently
+long run of unit steps must detect any small divisor of either neighbor.
+
+\begin{prop}[Finite criterion]\label{prop:window}
+Let $n\ge2$ and let $j,K,X,A$ be nonnegative integers satisfying
+\begin{align}
+  j+1&\le A,\qquad n\le2K+3A,\qquad n+j+2\le3K+3, \notag\\
+  A^2+A+jX+3&\le K,\qquad jX+2\le n,\qquad jX+K+1\le n^2,
+       \label{eq:win}\\
+  2(n+1)^2&\le(n+K)^2. \notag
+\end{align}
+If $D_n(j)\le X$ and the next $K$ subtractions are unit steps, then
+$P(n)=C_{j+1}$ and both $P(n)\pm1$ are prime.
+\end{prop}
+\begin{proof}
+The first $j$ steps consume at most $jX$. Hence at least $K$ units
+remain at the start of the run. Writing $s=S_{j+1}$, we have
+$0\le s\le jX$ and $2\mid s$. For either sign $\eps=\pm1$ put
+$G=n^2+n-s+\eps$. Then $n^2<G<(n+1)^2$.
+If $G$ is composite, write $G=dq$ with $1<d\le n$.
+
+For $j<k\le j+K$ no divisor $v>1$ of $G$ can divide $n+k+\eps$,
+since it would then divide both $G-(n+k+\eps)=a_k$ and $t_k^2-1$.
+Thus $d>K$. Moreover, every multiple $x$ of such a $v$ satisfies
+\begin{equation}\label{eq:late}
+ x\ge n+j+2\quad\Longrightarrow\quad x\ge n+K .
+\end{equation}
+Otherwise take $k=x-n-\eps$.
+
+No multiple $x$ of $d$ can satisfy $|n-x|\le A$. Indeed, for $u=n-x$
+the integer $u^2+u-s+\eps$ is odd and divisible by $d$, yet its
+absolute value would be at most $A^2+A+jX+1<d$.
+Since $3d\ge3K+3\ge n+j+2$, \eqref{eq:late} gives $3d\ge n+K$.
+Thus $2d\ge n-A$ by $n\le2K+3A$. Hence $2d>n+A$, and $d\le n$
+gives $d<n-A$. We must have $q>n+A$, since otherwise
+$dq<(n-A)(n+A)\le n^2$. Applying \eqref{eq:late} to $2d$ and $q$
+gives
+\[
+ 2(n+1)^2>2dq\ge(n+K)^2 ,
+\]
+contradicting \eqref{eq:win}. Both neighbors are prime, and the
+center remains fixed thereafter.
+\end{proof}
+
+\begin{cor}\label{cor:win}
+Let $X=o(n^{1/4})$, $j=\lfloor X^2\rfloor$, and fix
+$0<c<3/(2\sqrt2)$. For all sufficiently large $n$ it suffices to
+have $D_n(j)\le X$ followed by unit steps from $j+1$ through
+$\lfloor n/2-c\sqrt n\rfloor$ inclusive.
+\end{cor}
+\begin{proof}
+Put $K=\lfloor n/2-c\sqrt n\rfloor-j$ and
+$A=\lceil(n-2K)/3\rceil$. Then
+$j=o(\sqrt n)$, $jX=o(n)$, $A\sim(2c/3)\sqrt n$, and
+$A^2/K\to8c^2/9<1$. The remaining conditions in \eqref{eq:win} hold
+for large $n$ since $(1+K/n)^2\to9/4>2$.
+\end{proof}
+
+\begin{rem}
+The file \leanname{TwinReduction.lean} verifies the implications of
+Proposition~\ref{prop:window} giving the primality of both neighbors
+and the existence of a pair above $n$. Lean permits padding the
+sequence with ones after it reaches zero. Conditions \eqref{eq:win}
+preclude using this padding to establish primality.
+For $n=64$ one may take $(j,K,X,A)=(1,28,3,3)$. Indeed, $d_1=3$
+and the next 28 steps are unit steps. We obtain $C_2=4158$ and
+the primes $4157,4159$.
+\end{rem}
+
+\section{Projection and the levels of a periodic orbit}\label{sec:cycle}
+
+Let $0<\alpha<1/3$, $X=N^\alpha$ and $B=\lceil2X^2\rceil$.
+If $B\le H\le N$ and $D_n(H)=M\le X$, the remainder stays positive
+through step $H$ since $HX=o(N^2)$. During the first $H$ steps the
+projection \eqref{eq:map} modulo $M$ starting from $(n^2-1,n+1)$
+reproduces \eqref{eq:rec} exactly. It has at most $M^2$ states.
+Thus by step $B$ it has traversed the preperiod and one full period.
+In particular,
+\begin{equation}\label{eq:prefix}
+ D_n(B)=D_n(H).
+\end{equation}
+All periodic continuations below use only the map \eqref{eq:map}.
+The actual path may diverge from this map later.
+
+\subsection{The periodic part}
+Let $M_c$ denote the LCM of the subtractions on the cycle. Projection
+modulo $M_c$ from the start of the periodic part reproduces all its
+subtractions. Consider the least period $\ell$ of the states of this
+projection. We have $M_c\mid\ell$ and $\ell\le M_c^2$, and the sum $w$
+of the subtractions over one period is a multiple of $M_c$. Put
+\[
+ \mu=w/\ell=m/h,\quad (m,h)=1,\qquad
+ z_k=(m-h)k-hS_k,\qquad z_{k+1}-z_k=m-he_k ,
+\]
+where $e_k$ is the projected subtraction and $S_k$ is extended along
+the projection. The levels $z_k$ are periodic. Denote their set by
+$\ZZ$, put $d=|\ZZ|$ and define
+\begin{equation}\label{eq:forms}
+ \mathcal B=(\ZZ-m)\cup(\ZZ+m),\quad J=|\mathcal B|,\quad
+ F_b(x)=h x^2+m x+b\quad(b\in\mathcal B).
+\end{equation}
+A unit cycle has $M_c=\ell=m=h=1$, $d=1$, $J=2$.
+
+\begin{lem}\label{lem:forms}
+If $D_n(H)=M\le X$ and $B+zX^2\le H$, then for each prime
+$p\le z$ with $p\nmid\ell$ we have $p\nmid F_b(n)$ for every
+$b\in\mathcal B$.
+\end{lem}
+\begin{proof}
+Write $b=z_k-m\sigma$ for $\sigma=\pm1$ and some position $k\le B$
+in the first period. Choose $0\le i<p$ so that
+$n+k+i\ell\equiv\sigma\bmod p$. Before step $k+i\ell$ we have
+$a_{k+i\ell}=n^2-k-S_k-iw$. Since $hw=m\ell$, we obtain
+$h a_{k+i\ell}\equiv F_b(n)\bmod p$.
+But $h\mid\ell$. If $p\mid F_b(n)$, then $p$ would divide a subtraction
+on the cycle, giving $p\mid M_c\mid\ell$.
+\end{proof}
+
+\begin{lem}\label{lem:levels}
+On an active cycle $\mu\ge2$ and
+\begin{align}
+ h\le d,\qquad \mu&\le(d+1)^2-1,\qquad
+ \max\ZZ-\min\ZZ\le(d-1)(m-h),\label{eq:height}\\
+ e_k&\le1+d(\mu-1),\qquad J\ge d+2\ge4 .
+ \label{eq:width}
+\end{align}
+Moreover, $\ell\mid M_ch a$ for some $1\le a\le d$.
+\end{lem}
+\begin{proof}
+Continue the projection periodically, taking integer lifts of the
+remainder $a$ and the clock $t$. After a nonunit subtraction at time
+$t$, let $C'$ denote the new center and consider $v=C'+t$.
+At the next nonunit subtraction $e'$, which occurs $g$ steps later,
+the increment in $v$ is $g+1-e'$. For every prime $p\mid e'$ we
+have $g\le p$. Otherwise $p$ would already have produced a hit at
+the same center at time $t+g-p$. Thus an increase is possible only
+by one and only when $g=e'=p$. In that case
+$C'\equiv t\equiv\pm1\bmod p$ with the same sign, so
+$v\equiv\pm2\bmod p$. No increase can start at a multiple of $M_c$.
+Hence $v$ is bounded above by the next multiple of $M_c$, and its
+increment $2\ell-w$ over a period is nonpositive.
+
+The levels advance by $m$ modulo $h$, so $h\le d$.
+At $d$ consecutive positions with clock values congruent to
+$2,\ldots,d+1$ modulo $M_c$, every $e_k$ is at most $(d+1)^2-1$.
+A larger $\mu$ would give $d$ consecutive strict increases.
+On a path from the minimum level to the maximum, a positive step of
+length at most $m-h$ crosses each gap of the ordered set $\ZZ$.
+This bounds the range and hence $e_k$. At time $0\bmod M_c$ the
+subtraction is 1, so two levels differ by $m-h$, strictly between
+0 and $2m$. In each of at least two residue classes modulo $2m$,
+translation by $2m$ adds at least one point.
+
+Finally consider $d+1$ positions spaced $M_ch$ apart.
+Two levels coincide. If the indices differ by $M_cha$, then the
+clock has advanced by a multiple of $M_c$ and the total amount
+consumed is $M_cma$. Both residues recur, proving the last claim.
+\end{proof}
+
+\subsection{A finite bound on the number of polynomials}\label{sec:finite}
+In all analytic statements $\jj$ denotes any fixed lower bound on $J$
+for active cycles. Lemma~\ref{lem:levels} gives $\jj=4$ without
+computation. For the numerical example we use the following stronger
+result.
+
+\begin{prop}[Finite enumeration]\label{prop:count}
+Every active cycle satisfies $J\ge29$.
+\end{prop}
+\begin{proof}
+We describe the finite assertion and the algorithm for checking it.
+Suppose $J\le K$. Choose consecutive clock values congruent to
+$2,3,\ldots,T_0$ modulo $M_c$ on the cycle, and use $t$ for the
+indicated small representative. Set $W_2=0$, $W_{t+1}=W_t+e_t$.
+Each $e_t$ is an odd divisor of $t^2-1$. For an odd prime power $q$,
+consider only times with $q\mid t^2-1$. If $q$ ever divides $e_t$,
+then $q\mid M_c$ and at these times
+\[
+ q\mid e_i\quad\Longleftrightarrow\quad W_i\equiv W_t\bmod q.
+\]
+Indeed, the remainders all have the form $a-W_i$ modulo $M_c$
+for a single initial $a$. This gives a left-to-right check of the
+word. For each $q$ we store the required residue class of the sum
+after the first use of $q$. Until then we store all forbidden classes
+whenever $q\mid i^2-1$ and $q\nmid e_i$. When backtracking in the tree
+we restore the previous data.
+
+Up to a common additive constant the levels are $z_t=mt-hW_t$.
+For each prefix we count the elements of the union of
+$\{z_i,z_i+2m\}$ over all known positions $i$, including the position
+after the last subtraction. Its cardinality cannot exceed $K$.
+After the subtraction at $t=b_0=\lfloor K/2\rfloor+1$ we know
+$b_0$ positions. Among the $2b_0>K$ values two must coincide,
+necessarily at distinct positions. Thus it suffices to consider all
+fractions
+\begin{equation}\label{eq:slope}
+ \frac{m}{h}=\frac{W_j-W_i}{j-i+\delta}\ge2,\qquad
+ 2\le i<j\le b_0+1,\qquad
+ \delta\in\{-2,0,2\},\quad j-i+\delta>0 ,
+\end{equation}
+in lowest terms, discarding duplicates.
+
+If the levels already occupy $r$ classes modulo $2m$, then
+$d\le K-\max(2,r)$. Since $e_t$ is odd, we have
+$z_{t+1}-z_t\equiv m-h\bmod 2h$. Thus we also require
+\begin{align}
+ 2h/(2h,m-h)&\le K-2,\qquad
+ e_t\le 1+(K-2)(m-h)/h,\label{eq:finite}\\
+ \max z_i-\min z_i&\le(K-1-\max(2,r))(m-h).\notag
+\end{align}
+The first condition follows by indefinite repetition, and the others
+follow from \eqref{eq:height} and \eqref{eq:width}. Omitting a
+constraint early in the search can only enlarge the tree.
+
+The program \leanname{check_levels_fast.js} with the option
+\leanname{--full} enumerates initial words and then extends each
+admissible word--slope pair. At subsequent times $t$ it considers
+all divisors satisfying the size bound in \eqref{eq:finite} and
+the residue tests. Let $R$ be the resulting number of extensions,
+$R'$ the number retained after testing the levels, and $t_*$ the
+last clock value retained. The computation gives the following counts.
+\begin{center}
+\small
+\begin{tabular}{r r r r r r}
+\hline
+$K$ & $T_0$ & Initial pairs & $R$ & $R'$ & $t_*$\\
+\hline
+16 & 180 & 728 & 1\,074\,023 & 894\,720 & 135\\
+20 & 480 & 2\,765 & 37\,371\,074 & 32\,116\,598 & 265\\
+22 & 510 & 9\,144 & 197\,021\,008 & 170\,348\,775 & 353\\
+24 & 780 & 14\,509 & 1\,521\,000\,780 & 1\,331\,618\,991 & 457\\
+26 & 1100 & 25\,744 & 9\,873\,873\,823 & 8\,713\,899\,853 & 523\\
+28 & 1360 & 34\,799 & 53\,902\,880\,705 & 47\,821\,373\,724 & 584\\
+\hline
+\end{tabular}
+\end{center}
+All computations use integer arithmetic. For $T_0\le1400$ and
+$b_0\le40$ we have $W_t<T_0^3<2^{32}$, $m<(b_0+1)^3$ and $h\le b_0+2$.
+The levels and counters have absolute values below $2^{53}$.
+The powers $q$ are at most $t+1$ since $q$ is odd. For
+$K=8,10,13,14,16$ an independent cross-check in
+\leanname{check_levels_reference.js} uses the necessary equalities
+\[
+ (i^2-1,e_t,W_t-W_i)=(e_i,e_t)=(t^2-1,e_i,W_t-W_i).
+\]
+In the last row of the table $t_*<T_0$. An active cycle would yield a
+word that could be continued to any $T_0$, a contradiction for $K=28$.
+\end{proof}
+
+\section{The large sieve for records of the recurrence}\label{sec:transfer}
+
+\subsection{A model with independent choices of prime powers}
+Let
+\begin{equation}\label{eq:param}
+ 0<\alpha<1/3,\quad 0<\eta\le\alpha,\quad
+ \beta=\frac{1-\alpha}{2},\quad \lambda=\beta-\alpha-\eta>0,
+ \quad k_*=\lceil\alpha/\eta\rceil-1 .
+\end{equation}
+Again $X=N^\alpha$. A record specifies an odd $M\le X$, a single
+class $n\equiv b\bmod M$ and exclusions at every odd prime $p\le X$.
+If $v=v_p(M)$, a fraction $g_p$ of the $p$ lifts of the given class
+modulo $p^v$ to classes modulo $p^{v+1}$ are forbidden.
+When $v=0$ these are simply exclusions modulo $p$.
+Discard records with $g_p=1$ since they have no integer solutions.
+
+For each $p$ independently, choose uniform base-$p$ digits for the
+input. Independently of these digits, include the first and successive
+powers in order, each time with probability $\tau_p$. Stop at the
+first failure. All first $v$ powers occurring in $M$ must be included,
+and the corresponding digits must agree with the specified ones.
+The restriction on the next digit applies only when that power is
+also included. The probability of a record is
+\begin{equation}\label{eq:pi}
+ \pi_\tau=\frac1M\prod_{p^v\parallel M}\tau_p^v
+                   \prod_{3\le p\le X}(1-\tau_p g_p).
+\end{equation}
+Here and below, $p$ in sums and products ranges over primes.
+Inclusions may stop after the first power exceeding $X$.
+
+Write $w_p=\log p/L$. The primes with $w_p\le\eta$ form the small
+group. Partition the rest in advance according to intervals in
+$(\eta,\alpha]$ of length at most $\omega=\lambda/(4(1+k_*))$.
+For definiteness take finitely many equal intervals closed on the right.
+For each integer $j\ge0$ put $\tau_p=\exp(-jw_p)$ in the small group.
+Among the remaining groups we may choose at most $k_*$ groups and,
+in each chosen group $i$, take an arbitrary common value
+$\tau_p=t_i\in[0,1]$. At all other primes set $\tau_p=0$.
+
+\begin{thm}[Transfer to integers]\label{th:trans}
+Let $\FF$ be a finite family of records that are pairwise incompatible
+in every such experiment. Denote by $P_j$ the supremum of the probability
+of their union over the specified choices of groups and $t_i$. Then
+\begin{equation}\label{eq:trans}
+ \card{N<n\le2N:\text{at least one record in }\FF\text{ holds}}
+ \ll_{\alpha,\eta} N L^{k_*}\sum_{j\ge0}e^{-\lambda j/4}P_j .
+\end{equation}
+If $\alpha<1/5$, we may take $\eta=\alpha$ and $k_*=0$.
+\end{thm}
+\begin{proof}
+For a single record write $n=b+Mu$. The variable $u$ has exactly
+$p g_p$ forbidden classes modulo $p$, even when $p\mid M$.
+Write $r_p=g_p/(1-g_p)$ and $D=N^\beta$. The additive large sieve
+\cite[Theorem 1]{harcos} bounds the number $A$ of integer solutions
+of this record by
+\begin{equation}\label{eq:big}
+ A\le\frac{N/M+1+D^2}{G}\le\frac{3N}{MG},\qquad
+ G=\sum_{\substack{d\le D\\p\mid d\Rightarrow3\le p\le X}}
+             \mu_{\mathrm{M}}(d)^2\prod_{p\mid d}r_p .
+\end{equation}
+Here $\mu_{\mathrm{M}}$ is the M\"obius function. To derive this form
+of the bound, for $g_p>0$ take the function equal to 1 on the
+permitted classes and $-1/r_p$ on the others. Its mean is zero and
+its mean square is $1/r_p$. For squarefree $d$ the product of these
+functions over $p\mid d$ has only frequencies $a/d$ with $(a,d)=1$.
+On the solution set $U$ the product equals 1. By Parseval's identity
+and the Cauchy--Schwarz inequality,
+\[
+ \sum_{\substack{a\bmod d\\(a,d)=1}}
+ \Big|\sum_{u\in U} e^{2\pi i au/d}\Big|^2
+     \ \ge\ |U|^2\prod_{p\mid d}r_p .
+\]
+Sum over $d$, including $d=1$, and use the spacing of at least
+$D^{-2}$ between frequencies on the circle. Also
+$D^2=N^{1-\alpha}\le N/M$.
+
+\smallskip\noindent\emph{Splitting the denominator.}
+Let $k_i$ count prime factors of $M$ from group $i$ outside the
+small group, with multiplicity. Then $\sum_i k_i\le k_*$.
+Write $b_0=\sum_{w_p\le\eta}v_p(M)w_p$. In the small group let $G_0$
+be the sum of products of $r_p$ over subsets of total weight at most
+$b_0+\eta+\lambda/2$. In group $i$ take the analogous sum $G_i$ over
+subsets of cardinality at most $k_i$. The total weight outside the
+small group is at most $\alpha-b_0+\omega k_*$. Thus
+\begin{equation}\label{eq:Gparts}
+ G\ge G_0\prod_i G_i ,
+\end{equation}
+since $\alpha+\eta+3\lambda/4<\beta$.
+
+\smallskip\noindent\emph{The small group.}
+For $s\ge0$ set $Q_s=\prod_{w_p\le\eta}(1+r_p e^{-sw_p})$.
+In a separate experiment let $I_p$ be independent variables taking
+values 0 and 1 with
+$\Pp_s(I_p=1)=\pi_p=r_p e^{-sw_p}/(1+r_p e^{-sw_p})$.
+For $V=\sum I_pw_p$ we have
+\[
+ G_0=Q_s\,\Ee_s(e^{sV}\ind_{V\le c}),\qquad
+ a=b_0+\lambda/4,\quad v=\lambda/4,\quad c=a+v+\eta .
+\]
+Let $f$ be zero up to $a$, one from $a+v$ onwards and linear between
+these points. If $\Ee_0 f(V)\le1/2$, then $G_0\ge Q_0/2$.
+Otherwise, by continuity choose $s>0$ with $\Ee_s f(V)=1/2$.
+For $P=\Pp_s(a\le V\le c)$ and $V_p=V-I_p w_p$ we obtain
+\begin{align*}
+ \frac{1-P}{4}
+ &\le \Var_s f(V)
+ \le\sum_p\pi_p(1-\pi_p)\Ee_s|f(V_p+w_p)-f(V_p)|^2\\
+ &\le v^{-2}\Ee_s\Big(\ind_{a\le V\le c}\sum_p I_p w_p^2\Big)
+ \le\eta c P/v^2 .
+\end{align*}
+The first bound follows from $\Ee_s f(1-f)\le P/4$.
+For the second, reveal the coordinates successively. The conditional
+expectation increments are orthogonal, and the square of the mean
+over the remaining coordinates is bounded by the mean square.
+For the third bound observe that a nonzero difference requires
+$a<V_p+w_p\le c$ and has absolute value at most $w_p/v$.
+Now use the independence of $I_p$ and $V_p$.
+Thus $P\ge(1+4\eta c/v^2)^{-1}$.
+
+In either case we have found $s\ge0$ such that $G_0\gg Q_s e^{sa}$.
+Take $j=\lceil s\rceil$. Since $Q_s\ge Q_j$ and
+\[
+ (1+r_p t)(1-g_p t)=1+\frac{g_p^2t(1-t)}{1-g_p}\ge1
+ \qquad(0\le t\le1),
+\]
+we have
+\begin{equation}\label{eq:smallbin}
+ \frac1{G_0}\ll e^{-\lambda j/4}
+   \prod_{w_p\le\eta}\tau_p^{v_p(M)}(1-\tau_pg_p).
+\end{equation}
+Here $e^{-jb_0}$ accounts exactly for all required powers.
+Summing the right-hand side over all $j\ge0$ removes the dependence
+of the choice of $j$ on the record.
+
+\smallskip\noindent\emph{The other groups.}
+Let $k=k_i\ge1$ and $U_i=\sum_{p\in i}g_p$. Then
+$G_i\gg(1+U_i)^k$. If $U_i\le2k$, the empty subset suffices.
+Otherwise choose an ordered sequence of $k$ distinct primes and
+replace $r_p$ by the smaller $g_p$. At each step the sum of the
+available weights is at least $U_i/2$. Divide the resulting bound
+by $k!$. Next,
+\begin{equation}\label{eq:largebin}
+ \frac1{G_i}\ll
+ \int_{e^{-2L}}^1 t^k\prod_{p\in i}(1-tg_p)\frac{dt}{t}.
+\end{equation}
+Indeed, for $1/(4(1+U_i))\le t\le1/(2(1+U_i))$ the product is at
+least $1-tU_i\ge1/2$. This interval lies in the range of integration
+for large $N$. If $k_i=0$, then $G_i=1$ and we may take $\tau_p=0$
+in this group.
+
+\smallskip\noindent\emph{Summation.}
+Partition the records according to the set of groups with $k_i>0$.
+There are boundedly many choices. Substitute \eqref{eq:Gparts},
+\eqref{eq:smallbin} and \eqref{eq:largebin} into \eqref{eq:big}.
+For each fixed point of integration and integer $j$, the remaining
+factors, including $1/M$, give exactly \eqref{eq:pi}.
+By incompatibility, the sum of these probabilities over the records
+is at most $P_j$. Each measure $dt/t$ has mass $2L$, and there are
+at most $k_*$ integrations. This proves \eqref{eq:trans}.
+\end{proof}
+
+\begin{rem}
+Bound \eqref{eq:trans} is one-sided. It shows that an event that is
+rare for all the specified choices has few integer solutions.
+A positive probability in the model does not imply the lower bound
+we need for integers.
+\end{rem}
+
+\section{Roots on a long interval}\label{sec:long}
+
+\begin{thm}\label{th:long}
+Under \eqref{eq:param}, for $2\alpha<\rho\le1$ and
+$N^\rho\le H\le N$ we have
+\begin{align}
+ \Pp_N(D_n(H)\le X,\ \text{the cycle is active})
+     &\ll L^{k_*}\left(\frac{\log L}{L}\right)^{\jj-1},
+       \label{eq:active}\\
+ \Pp_N(D_n(H)\le X)&\ll L^{k_*}\frac{\log L}{L}.
+       \label{eq:all}
+\end{align}
+Here the projection modulo $D_n(H)$ determines the cycle, and
+the implied constants may depend on $\alpha,\eta,\rho,\jj$.
+\end{thm}
+
+\subsection{A consequence of the zero-free half-plane}
+For a primitive nonprincipal character $\chi$ of conductor $q$
+we use the nonvanishing of $L(s,\chi)$ for $\Re s>1/2$.
+We take this as an external input, specifically the relevant case of
+\leanname{LFunction_ne_zero_of_half_lt_re} in \cite{grh,mit}.
+We derive the required uniform estimate.
+
+\begin{lem}\label{lem:chi}
+Uniformly for $Z\ge Y\ge3$ we have
+\begin{equation}\label{eq:chi}
+ \sum_{Y<p\le Z}\frac{\chi(p)}{p}
+       \ll Y^{-2/5}\log(2qY).
+\end{equation}
+In particular, for $q\le\exp(O(L))$ and $Y\ge L^4$ the right-hand
+side tends to zero.
+\end{lem}
+\begin{proof}
+Write $F(s)=L(s,\chi)$. In the disk of radius $1.49$ about $2+it$
+there is an analytic branch of $\log F$ bounded at the center by
+the Euler product. Periodicity and the zero mean of $\chi$ give
+$\abs{\sum_{k\le x}\chi(k)}\le q$. Partial summation gives
+$|F(s)|\ll q(2+|t|)$ in the disk.
+The Borel--Carath\'eodory inequality on the disk of radius $1.46$
+gives $|\log F(s)|\ll\log(2q(2+|t|))$. By Cauchy's formula the same
+bound holds for $F'/F$ on the disk of radius $1.40$, in particular
+for $3/5\le\Re s\le2$ and $\Im s=t$.
+
+Apply Perron's formula to $-F'/F$ on the line of real part 2 with
+a half-integer $x\ge5/2$ and height $V=x^4$. On truncating the
+integral of $y^s/s$ for $y=x/k\ne1$, integration by parts on the
+tails gives an error $O(y^2/(V|\log y|))$.
+Since $|\log(x/k)|\gg1/x$, the total error is $O(x^3/V)$.
+On shifting the line to $3/5$, the horizontal segments contribute
+$O(x^2\log(2qV)/V)$. Integrating along the new vertical line gives
+\[
+  \sum_{k\le x}\Lambda(k)\chi(k)
+          \ll x^{3/5}\log(2qx)\log(2x).
+\]
+We may replace the upper limit by any real number with the same
+integer part. Removing higher prime powers costs
+$O(\sqrt x\log^2(2x))$. Partial summation with weight
+$1/(x\log x)$ proves \eqref{eq:chi}.
+\end{proof}
+
+Suppose the coefficients of $F_b$ in \eqref{eq:forms} have absolute
+value at most $\exp(O(L))$, and let $\nu_b(p)$ count its roots
+modulo $p$. For $z>Y\ge L^4$ we have
+\begin{equation}\label{eq:mertens}
+ \sum_{\substack{Y<p\le z\\p\nmid 2h}}\frac{\nu_b(p)}p
+       \ge\log\frac{\log z}{\log Y}-o(1).
+\end{equation}
+Indeed, for $p\nmid 2h$ the number of roots is
+$1+(\frac{m^2-4hb}{p})$. For a square discriminant, including zero,
+this is at least 1. For a nonsquare discriminant use
+Lemma~\ref{lem:chi} for the primitive quadratic character of conductor
+at most $4|m^2-4hb|$ and Mertens' theorem.
+Primes $p>Y$ dividing a fixed nonzero integer of size $\exp(O(L))$
+contribute $O(L/Y)$ to the sum with weight $1/p$.
+The same bound applies to common roots for $b\ne b'$ since they
+require $p\mid b-b'$.
+
+\subsection{Records and conditional probability}
+For the first $B=\lceil 2X^2\rceil$ steps consider in turn the
+moduli $M\le X$ and input classes modulo $M$. Reproduce the
+subtractions modulo $M$ and keep only cases in which their LCM
+equals $M$. A record as in Section~\ref{sec:transfer} specifies
+exact agreement with the subtractions obtained using all primes
+up to $X$. If $p\nmid M$, exclude every first digit that would cause
+$p$ to occur. If $p^v\parallel M$, the residue class already
+determines smaller exponents. At exponent $v$ we must exclude lifts
+that would introduce $p^{v+1}$. Take the union of these exclusions
+over all steps. Induction on $k$ gives exact agreement.
+
+In each experiment of Section~\ref{sec:transfer} compute the
+subtraction using only the included powers. The conditions of
+the record in \eqref{eq:pi} again ensure agreement. The result,
+its LCM and the included digits modulo that LCM are unique, so
+distinct records give disjoint events. For an actual input with
+$D_n(H)\le X$, each prime power in the subtractions through step $B$
+is at most $X$. This system of records therefore covers all such
+inputs.
+
+To each record add some of the root exclusions from
+Lemma~\ref{lem:forms}. For $p\mid M$ test them on the prescribed
+class and discard the record if any fails. For $p\nmid M$ enlarge
+the union of forbidden first digits. In the experiment this requires
+the absence of roots only when the first power is included.
+The choice of polynomials and the prime range will depend on the
+record. The coefficients have logarithmic height $O(L)$ since
+$\ell\le X^2$, $w\le\ell X$, $k\le B$ in the first period and
+$S_k\le BX$.
+
+\subsection{The cost of previously tested classes}\label{sec:cost}
+Consider the process in an experiment with fixed $\tau_p$ up to $B$
+or until the LCM first exceeds $X$. For a fixed history we know $k$
+and $S_k$. The first occurrence of a prime $p$ requires one of
+two digits,
+\begin{equation}\label{eq:tested}
+ n\equiv\sigma-k\bmod p,\qquad
+ (\sigma-k)^2-k-S_k\equiv0\bmod p,\qquad \sigma=\pm1 .
+\end{equation}
+For each $p$ up to and including its first occurrence, count such
+a class only at its first test, with weight $\tau_p\log p/p$.
+Let $W(z)$ be the sum of these weights over $p\le z$. Within each
+step reveal the results in increasing order of the primes,
+processing both possible digits of a given $p$ together.
+The known past factors into conditions at individual primes.
+In particular, before the first occurrence the conditional
+probability of hitting each new class and including the first
+power is at least $\tau_p/p$. The past has merely excluded some
+other classes in the event of inclusion.
+
+Let $Y_z$ be the logarithm of the product of the distinct primes
+up to $z$ that have already occurred. When $r$ new classes are
+tested at $p\le z$, the probability of a first occurrence is at
+least $r\tau_p/p$. Using $1-\exp(-v)\ge v/2$ for $0\le v\le1$
+with $v=\log p/\log z$ and taking successive conditional expectations
+gives
+\begin{equation}\label{eq:mart}
+ \Ee\exp\big((W(z)/2-Y_z)/\log z\big)\le1 .
+\end{equation}
+Keep both sums constant after stopping. If the final LCM in the
+experiment is $M\le X$, then $Y_z\le\alpha L$, giving
+\begin{equation}\label{eq:tail}
+ \Pp(M\le X,\ W(z)>u)
+        \le\exp\big((\alpha L-u/2)/\log z\big).
+\end{equation}
+
+Even when the last step exceeds the threshold, $Y_X\ll L$.
+Indeed, by \eqref{eq:tested} every new prime divides one of
+\[
+ k^2-3k+1-S_k,\qquad k^2+k+1-S_k .
+\]
+Both numbers are odd, hence nonzero, and bounded in absolute value
+by $O(B^2+BX+1)$. Consequently, for some $c>0$,
+\begin{equation}\label{eq:Wexp}
+ \Pp(W(X)>u)\ll e^{-cu/L},\qquad \Ee W(X)\ll L .
+\end{equation}
+
+\subsection{Few levels}
+Fix $C>0$ and consider $d\le C\log L$.
+For a unit cycle take $r=2$, and for an active cycle take
+$r=\max(\jj,d)$. At the end of the record select by a fixed rule
+$r$ distinct polynomials from \eqref{eq:forms}. Use the exclusions
+for
+\begin{equation}\label{eq:zsmall}
+ Y<p\le z,\quad Y=L^4,\quad z=N^{\xi/r},
+ \quad 0<\xi<\min(\eta,\rho-2\alpha,\lambda/100).
+\end{equation}
+Here $B+zX^2\le H$ for large $N$. All these primes belong to the
+small group and none divides $\ell$. The latter fact follows from
+Lemma~\ref{lem:levels}, since each $e_k=O(d^3)$ and
+$\ell\mid M_c h a$ with $a,h\le d$.
+
+For fixed $d,m,h$ track simultaneously all $F_b$ with
+$|b|\le\exp(C_1L)$ for a sufficiently large constant $C_1$.
+For each $b$ accumulate the weight from $W(z)$ only over classes
+at $p>Y$ on which $F_b$ vanishes. Register $b$ when the weight
+first reaches $\log Y$, breaking ties in order of $b$.
+At registration the weight is at most $\log Y+O(1)$.
+
+The expected number of registrations is $\ll L/\log L$.
+Indeed, for $b\ne b'$ the weight of the intersection of counted
+classes is at most
+\[
+ 2\sum_{\substack{p>Y\\p\mid b-b'}}\frac{\log p}{p}\ll L/Y.
+\]
+When $W(X)\le C_2L^2$, the number of registrations is at most
+$2W(X)/\log Y$. Otherwise consider the first
+$b_*=\lfloor 2W(X)/\log Y\rfloor+1$ registrations. Their total
+weight less pairwise intersections would exceed $W(X)$.
+If there is any registration, then $W(X)\ge\log Y$, and the total
+correction is $O(b_*^2 L/Y)=o(W(X))$.
+Now apply \eqref{eq:Wexp}. On the complementary event it suffices
+to multiply $3\exp(C_1L)$ by $O(e^{-c C_2 L})$, taking $C_2$
+sufficiently large.
+
+Now consider any time determined by the past alone at which
+$r$ distinct polynomials with the indicated $h,m$ have been chosen
+and each has weight at most $\log Y+O(1)$. Before deleting tested
+classes, the sum of the weights $\tau_p/p$ over the union of their
+roots at primes that have yet to occur is at least
+\[
+ r\log\frac{\log z}{\log Y}-O(r)-3\xi j .
+\]
+Indeed, apply \eqref{eq:mertens} and bound the total contribution of
+intersections and previously occurring primes by $O((r+r^2)L/Y)$.
+The loss from the selection of powers is at most
+\[
+ 2r\sum_{Y<p\le z}\frac{1-\tau_p}{p}
+ \le\frac{2rj}{L}\sum_{p\le z}\frac{\log p}{p}\le3\xi j
+\]
+by Mertens' formula. Removing earlier tests costs at most
+$1+O(1/\log Y)$ for each polynomial. Conditional on the past, use
+independence across primes and the lower bound for a hit from
+Section~\ref{sec:cost}. The probability of the required absence
+of roots whenever the corresponding powers are included is at most
+\begin{equation}\label{eq:cond}
+ e^{3\xi j}\left(\frac{C_3 r\log L}{L}\right)^r .
+\end{equation}
+
+\smallskip\noindent\emph{Accounting for selection based on the future period.}
+If none of the final $r$ polynomials has been registered by the end
+of the $B$ tests, apply \eqref{eq:cond} at that time.
+Otherwise consider the earliest of their registrations.
+Fix in advance its index among \emph{all} registrations for the given
+$d,h,m$. When this index is reached, one constant term is known.
+For the others enumerate every allowed difference from this term.
+By \eqref{eq:height} there are $O((2d)^4)$ possible slopes and each
+difference is at most $O((2d)^4)$ in absolute value.
+For a unit cycle the difference is $\pm2$.
+Thus there are at most $(2r)^{O(r)}$ choices.
+Discard sets in which a weight has already exceeded the bound.
+The desired set remains because its earliest registration was used.
+
+Multiply \eqref{eq:cond} by the probability of reaching the given
+index and sum over indices. For the given $d$ this gives the bound
+\begin{equation}\label{eq:reg}
+ \ll e^{3\xi j}(2r)^{O(r)}
+       \frac{L}{\log L}\left(\frac{\log L}{L}\right)^r .
+\end{equation}
+For $d=1$ this is $O(e^{3\xi j}\log L/L)$.
+The sum over active cycles with $d\le C\log L$ is bounded above by
+$O(e^{3\xi j}(\log L/L)^{\jj-1})$. To see this, separate out
+$d\le2\jj$. In the remaining range $r-\jj\ge r/2$, and
+$(2r)^{O(r)}=L^{o(r)}$ uniformly.
+
+\subsection{Many levels and completion of the proof}
+Put $u=\lceil C_4\log L\rceil$ for a sufficiently large constant
+$C_4$. In the previous part take $C>C_4+1$. When $d>u$, choose
+any $u$ distinct polynomials of the cycle at the end of the
+record and take
+\[
+ z=N^{1000/u},\qquad Y=\sqrt z,\qquad Y<p\le z,\quad p\nmid\ell .
+\]
+For large $N$ Lemma~\ref{lem:forms} applies and all these primes
+belong to the small group. For $j\le u/10^5$ we have
+$\tau_p\ge e^{-0.01}$. Conditional on the record at its end, before
+deleting previously tested classes, the sum of the weights $\tau_p/p$
+over the union of roots at primes that have yet to occur is at least
+\[
+ e^{-0.01}u(\log 2-o(1))-o(1)>0.65u .
+\]
+Here we used \eqref{eq:mertens}, $\ell\le X^2$ and a total error
+of $O((u+u^2)L/Y)$ for divisors of $\ell$, earlier occurrences and
+intersections. By \eqref{eq:tail},
+\[
+ \Pp(M\le X,\ W(z)>4L)\le e^{-(2-\alpha)u/1000}.
+\]
+When $W(z)\le4L$, all the tested classes together reduce the
+remaining weight by at most $4L/\log Y=8u/1000$.
+The probability of no hits is at most $e^{-0.6u}$.
+For $j>u/10^5$ use the trivial bound 1 since
+$\sum_{j>u/10^5}e^{-\lambda j/4}\ll_\lambda e^{-\lambda u/(4\cdot10^5)}$.
+
+Choosing $C_4$ sufficiently large bounds the contribution of this
+part to the sum in \eqref{eq:trans}, before the factor $NL^{k_*}$,
+by $O(L^{-\jj-2})$. For small $d$ the bound \eqref{eq:reg} is
+summable with the same weight since $3\xi<\lambda/4$.
+All the estimates are uniform in the choices of parameters for
+the groups outside the small group. Theorem~\ref{th:trans} now
+gives \eqref{eq:active} and \eqref{eq:all}. This completes the proof
+of Theorem~\ref{th:long}.\hfill$\square$
+
+\section{Divisors near half the input}\label{sec:half}
+
+Let $0<\alpha<1/3$, $X=N^\alpha$ and
+\begin{equation}\label{eq:Q}
+ \max(X^2,\sqrt N)\le Q\le N^{1-\alpha},
+       \qquad H_n=\lfloor n/2-Q\rfloor .
+\end{equation}
+Consider inputs with $D_n(H_n)=m\le X$ and a unit cycle in the
+projection modulo $m$. This projection reproduces the path through
+$H_n$. The last nonunit subtraction through $H_n$ has index
+$j\le m^2$, with $j=0$ if there is none. The values of $m$ and
+$b=n\bmod m$ uniquely determine the loss $s=S_{j+1}$ and the index $j$.
+
+We need the bound $s\le m(m+1)$. The amount consumed before the
+remainder $a$ reaches the next lower multiple of $m$ is at most $m$.
+Indeed, $e\mid m$ and $e\mid a$, so no subtraction skips this multiple.
+The amount subsequently consumed between consecutive multiples is $m$.
+When $a\equiv0\bmod m$ there are only $m$ possible states.
+A repeated state makes all subsequent subtractions periodic, and
+on a unit cycle they all equal 1. This proves the required bound.
+
+\begin{lem}\label{lem:except}
+Among the inputs under consideration, at most $O(X Q L^{10})$ have
+at least one composite neighbor $n^2+n-s\pm1$.
+\end{lem}
+\begin{proof}
+Write $G(x)=x^2+x-s+\eps$, $\eps=\pm1$ and
+$G(n)=pq$ with $p$ prime and $p\le q$. Since $s=o(n)$, we have
+$n^2<G(n)<(n+1)^2$, hence $p\le n$. Both factors are odd.
+As in the proof of Proposition~\ref{prop:window}, for each divisor
+$v>1$ of $G(n)$ no $n+k+\eps$ with $j<k\le H_n$ can be a multiple
+of $v$. Thus
+\[
+ p>H_n-j\ge n/2-Q-j-1 .
+\]
+If $2p$ and $q$ both exceed $n+j+1$, then $w=\min(2p,q)$ exceeds
+$n+j+1$ and is at most $\sqrt{2G(n)}<\sqrt2(n+1)$.
+Taking $k=w-n-\eps$ gives a contradiction since
+$\sqrt2-1<1/2$ and $Q=o(N)$.
+
+Hence either $2p\le n+j+1$ or $q\le n+j+1$.
+In the first case $|n-2p|\le2(Q+j+1)$, and in the second
+$p>n^2/(n+j+1)\ge n-j-1$. We may choose $a\in\{1,2\}$ so that
+$u=n-ap$ satisfies $|u|\le6Q$. Now $p>N/3$ for large $N$ and
+$p$ divides $G(u)$. We have $G(u)$ odd and $G(u)\ge-s-1>-p$.
+Consequently,
+\[
+ G(u)=l p,\qquad 1\le l\ll Q^2/N,\quad 2\nmid l .
+\]
+Substitute $p=G(u)/l$ into $n=u+ap$ and retain the condition on $b$
+to obtain
+\begin{equation}\label{eq:smallroot}
+ a u^2+(a+l)u+a(\eps-s)-lb\equiv0\pmod{ml}.
+\end{equation}
+For fixed $m,b,l,a,\eps$ each integer $u$ gives at most one $n$.
+
+Modulo an odd $d$, a quadratic congruence with invertible leading
+coefficient has at most $2^{\omega(d)}v(d)$ solutions, where
+$\omega(d)$ counts distinct prime divisors and
+$v(d)=\prod_{p^e\parallel d}p^{\lfloor e/2\rfloor}$.
+Indeed, complete the square modulo $p^e$. A zero right-hand side
+gives $p^{\lfloor e/2\rfloor}$ roots. Otherwise, if a root exists,
+the valuation of the right-hand side is $2f<e$. Dividing by $p^{2f}$
+leaves at most two invertible roots modulo $p^{e-2f}$, each giving
+$p^f$ choices. Apply the Chinese remainder theorem.
+
+By \eqref{eq:Q}, $ml\ll X Q^2/N\le Q$ with an absolute implied
+constant. Each class modulo $ml$ contains $O(Q/(ml))$ admissible
+integers $u$. There are at most $m$ choices for $b$.
+Thus the desired count is bounded up to a constant by
+\[
+ \sum_{m\le X}\sum_{l\ll Q^2/N}\frac{Qm}{ml}
+               2^{\omega(ml)}v(ml)
+ \ll Q X\sum_{d\ll N}\frac{\tau(d)2^{\omega(d)}v(d)}{d} ,
+\]
+where $\tau(d)$ denotes the number of divisors. The factor at
+$p$ of the corresponding majorizing product is
+\[
+ 1+\sum_{e\ge1}\frac{2(e+1)}{p^{\lceil e/2\rceil}}
+       =1+\frac{10}{p}+O(p^{-2}).
+\]
+Mertens' theorem completes the proof.
+\end{proof}
+
+\begin{thm}\label{th:family}
+Under \eqref{eq:param} and \eqref{eq:Q} we have
+\begin{equation}\label{eq:general}
+ 0\le \Pp_N(D_n(H_n)\le X)-|\mathcal T_X|/N
+ \ll L^{k_*}\left(\frac{\log L}{L}\right)^{\jj-1}+
+           X Q L^{10}/N .
+\end{equation}
+\end{thm}
+\begin{proof}
+For large $N$ the common cutoff $\lfloor N/3\rfloor$ lies between
+$B$ and $H_n$. By \eqref{eq:prefix}, if the LCM through $H_n$ is
+small, it has already reached the same value at the common cutoff.
+For an active cycle apply \eqref{eq:active} with any fixed $\rho$
+between $2\alpha$ and 1. For a unit cycle outside the exceptions of
+Lemma~\ref{lem:except}, both neighbors are prime, so all subsequent
+subtractions up to termination equal 1. The reverse inclusion
+$\mathcal T_X\subset\{n:D_n(H_n)\le X\}$ follows by monotonicity.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+For $\alpha=0.30$ and $\eta=0.049$ we have $\lambda=0.001$, $k_*=6$.
+Take $Q=N^{0.69}$ and $\jj=29$ by Proposition~\ref{prop:count}.
+Substitution into \eqref{eq:general} yields \eqref{eq:main}.
+Since $H_n\le N$, the replacements in the theorem follow from
+$D_n(H_n)\le D_n(N)\le M(n)$.
+\end{proof}
+
+\begin{rem}
+Without the finite computation one can take $\alpha=\eta=0.19$,
+$\jj=4$ and $Q=N^{0.8}$. A lower bound of $N/L^{2.9}$ then suffices
+for the same cutoffs with this $Q$ and threshold $N^{0.19}$.
+For the full LCM one can omit the term $X Q L^{10}/N$ in
+\eqref{eq:general} entirely. If the full LCM is small and the cycle
+is a unit cycle, only unit steps remain after $B$ until termination.
+There are more than $n$ such steps, so any divisor from 2 to $n$
+of a neighbor of the center would already have led to a contradiction.
+\end{rem}
+
+\section{A sum over the roots of a single polynomial}\label{sec:roots}
+
+We turn to Theorem~\ref{th:lower}. In this section $m,M$ denote
+a modulus and its scale. Put $G(x)=x^2+x+c$, where $c=1$ or $-1$,
+$\Delta=1-4c\in\{-3,5\}$, and
+$\mathcal R_m=\{v\bmod m:G(v)\equiv0\bmod m\}$.
+Write $\etr(x)=\exp(2\pi i x)$ and denote a multiplicative inverse
+by a bar, with the modulus understood from context.
+Completing the square modulo odd prime powers and using the oddness
+of the values of $G$ gives
+$|\mathcal R_m|\le2^{\omega(m)}=N^{o(1)}$ for $m\le N^{O(1)}$.
+
+\begin{lem}\label{lem:rootK}
+Let $I\subset(M,2M]$ be an interval, $N^{0.49}\le M\le N$,
+$Q=Q_1\cdots Q_b\le N^2$, where $b\le5$ and the factors are pairwise
+coprime. Suppose $\Psi(m)=\prod_i\Psi_i(m\bmod Q_i)$,
+$|\Psi_i|\le1$, and $0<|k|\le2Q$. Then uniformly
+\begin{align}
+ \mathcal K&=\sum_{\substack{m\in I\\(m,Q)=1}}\Psi(m)
+        \sum_{v\in\mathcal R_m}\etr(kv\red Q/m),\notag\\
+ |\mathcal K|&\le M N^{o(1)}
+ \left(\sum_{i=1}^{b}(Q_i/\sqrt M)^{1/2^i}
+                   +M^{-1/2^{b+2}}\right).\label{eq:K}
+\end{align}
+\end{lem}
+We first give the form of the van der Corput method for factorizable
+moduli that we use in proving the lemma, cf.\ \cite{irving,wu}.
+All parameters below are bounded by a power of $N$.
+
+\subsection{Successive elimination of periods}
+Let $J$ be an interval of length $\le U$, with $U\ge1$.
+Suppose the $A_i$ are bounded in absolute value by 1 and have
+periods $V_i$. For $W\le U$, $(W,\prod V_i)=1$ put
+\[
+ f(u)=\ind_{(u,W)=1}\etr(H_1\red u/W),\qquad
+ S=\sum_{u\in J} f(u)\prod_{i=1}^b A_i(u).
+\]
+When $W=1$ take $f=1$. Write $W=s t$ with $(s,t)=1$, where $t$
+is squarefree and all prime exponents in $s$ are at least two.
+For $a=1/2^{b+1}$ we shall prove
+\begin{equation}\label{eq:vdC}
+ |S|/U\le N^{o(1)}
+       \left(\sum_{i=1}^b(V_i/U)^{1/2^i}
+                    +\big((H_1,t)/t\big)^a\right).
+\end{equation}
+
+We may assume $V_i\le U$. Apply Cauchy--Schwarz to the residue
+classes $u\bmod V_1$. With $B_1=f\prod_{i>1}A_i$,
+$\Delta_y B_1(u)=B_1(u+y)\overline{B_1(u)}$ and $J_y=J\cap(J-y)$
+we obtain
+\[
+ \frac{|S|^2}{U^2}\ll\frac{V_1}{U}
+  +\Ee_{j_1}\frac1U
+      \left|\sum_{u\in J_{V_1j_1}}\Delta_{V_1j_1}B_1(u)\right|.
+\]
+Here and below the $j_i$ are independent and uniform on the
+integers in $[1,\lfloor U/V_i\rfloor]$. The first term comes from
+equal indices and the second from nonzero differences divisible
+by $V_1$. The operation $\Delta_y$ preserves products and the
+remaining periods. Iterate, using the concavity of roots when
+averaging. After the terms involving $V_i/U$ in \eqref{eq:vdC},
+it remains to bound the mean normalized absolute value of the sum
+of $\Delta_{V_bj_b}\cdots\Delta_{V_1j_1}f$ over the intersection
+of the translated intervals, raised to the power $1/2^b$.
+
+For each $p\mid t$ with $p>b$ and $p\nmid H_1j_1\cdots j_b$,
+the phase modulo $p$ in this sum equals, up to an invertible factor,
+\[
+ H_1\sum_{E\subset\{1,\ldots,b\}}
+     \frac{(-1)^{b-|E|}}{u+\sum_{i\in E}V_i j_i}.
+\]
+Even when shifts coincide, at least one simple pole remains after
+combining like terms. Indeed, the coefficients at the distinct shifts
+come from the remainder of $\prod_i(Z^{V_i j_i}-1)$ modulo $Z^p-1$
+over $\mathbb F_p$. The product has a zero of order $b<p$ at 1,
+whereas $Z^p-1=(Z-1)^p$. The remainder is nonzero.
+
+Adding a linear function of $u$ preserves a simple pole.
+By the Weil bound for a rational phase \cite[formula (1.4)]{weil},
+the complete sum with any additional frequency modulo such a $p$
+is $O_b(\sqrt p)$. Removable singularities among the excluded arguments
+cost $O_b(1)$. A simple pole rules out the form
+$R^p-R+\mathrm{const}$. Use the trivial bound for the remaining primes
+and for $s$. Thus each unnormalized Fourier coefficient modulo $W$
+is at most
+\[
+ N^{o(1)}s\sqrt{t(H_1j_1\cdots j_b,t)} .
+\]
+Completion over the interval introduces another factor
+$O(U/W+\log(2W))$. This follows from the geometric progression for
+each nonzero frequency and the length bound for the zero frequency.
+After division by $U$ we are left with
+\[
+ N^{o(1)}\sqrt{\frac{(H_1,t)}{t}}\prod_i\sqrt{(j_i,t)} .
+\]
+Each factor involving $j_i$ has mean at most
+$\sum_{d\mid t}d^{-1/2}=N^{o(1)}$, as is seen by summing over
+divisors $d\mid j_i$. Taking the root proves \eqref{eq:vdC}.
+
+\subsection{Parametrizing the roots}
+We prove \eqref{eq:K}. For each pair $m,v$ consider the lattice
+of determinant 1 with basis
+\[
+ A_1=(\sqrt m,0),\qquad
+ A_2=((v+1/2)/\sqrt m,1/\sqrt m).
+\]
+The choice of representative for $v$ does not change the lattice.
+In this basis the form $P(x,y)=x^2-\Delta y^2/4$ has integer
+coefficients $m,2v+1,G(v)/m$. Since $\Delta$ is nonsquare, this form
+does not vanish at any nonzero lattice point. Hence the length of
+every nonzero vector is bounded away from zero.
+
+Choose a shortest vector $E_1$, taking the lexicographically largest
+in case of a tie. It is primitive. Complete it to a basis of
+determinant 1 by the unique vector $E_2$ with
+$-|E_1|^2/2\le\langle E_1,E_2\rangle<|E_1|^2/2$.
+Since the height of $E_2$ is $1/|E_1|$, the inequality
+$|E_2|\ge |E_1|$ gives $|E_1|^4\le4/3$. Both vectors and the inverse
+matrix are bounded. To check a candidate basis in the reverse
+direction, it suffices to check the inner product inequality,
+compare lengths and resolve ties among
+$\pm E_1,\pm E_2,\pm(E_2\pm E_1)$. Indeed, for $|j|\ge2$ the
+height of $iE_1+jE_2$ strictly exceeds $|E_1|$. For $|j|=1$ the
+nearest vector to the origin occurs at $i=0$ and, in case of a
+tie, at one adjacent index.
+
+In the basis $E_1,E_2$ the form becomes $F(u,w)=A u^2+Buw+Cw^2$
+with bounded integer coefficients and $B^2-4AC=\Delta$.
+Write $A_1=uE_1+wE_2$. Then $m=F(u,w)$, $(u,w)=1$,
+$|u|,|w|\ll\sqrt M$. Polarization and the determinant give
+\[
+ E_1=m^{-1/2}(Au+Bw/2,-w),\qquad
+ E_2=m^{-1/2}(Bu/2+Cw,u).
+\]
+Conversely, given $F,u,w$ with these properties, the columns in
+these formulas have determinant 1, yield $F$ and recover $A_1$.
+Complete $(u,w)$ by a column $(u',w')$ with $uw'-wu'=1$.
+This gives $A_2$ of the indicated form with
+\[
+ 2v+1=2Auu'+B(uw'+wu')+2Cww'.
+\]
+The right-hand side is odd and $P(A_2)$ is integral, so $m\mid G(v)$.
+All completions give the same class $v$. Once the basis conditions
+are imposed, the correspondence is bijective. For fixed $F,w$
+and before imposing congruence conditions, the set of $u$ is a union
+of $O(1)$ intervals, possibly degenerate. After multiplication by
+positive powers of $\sqrt m$, all comparisons of lengths, coordinates
+and inner products are given by polynomials of bounded degree.
+
+\subsection{The phase involving the modular inverse}
+When $w=0$ we have $u=\pm1$ and the contribution is $O(1)$.
+Let $w\ne0$. Since $m,Q$ are coprime, we can choose a completion
+for which $Q\mid v$. Then with $J_1=Au+(B+1)w/2$ we have
+\[
+ wv=mw'-J_1,\qquad
+ \etr(kv\red Q/m)
+       =\etr\!\left(\frac{k w'}{Qw}\right)
+        \etr\!\left(-\frac{k J_1}{Qwm}\right).
+\]
+The second factor has bounded total variation in $u$ on each interval
+since $m\asymp M$, $|m'|,|J_1|\ll\sqrt M$, $|J_1'|\ll1$ and
+$|k|\le2Q$. Remove it by partial summation.
+
+Factor $|w|=w_1 W$ where all prime divisors of $w_1$ divide $Q$
+and $(W,Q)=1$. Write $w_1=\prod_i b_i$, assigning each maximal
+prime power to the $Q_i$ containing its prime.
+Modulo $V_i=Q_i b_i$ we have $mw'\equiv J_1$ with $m$ invertible,
+and modulo $W$ we have $uw'\equiv1$. By the Chinese remainder theorem
+the first phase, together with $\Psi$ and the coprimality conditions,
+has the form in \eqref{eq:vdC}, with $(H_1,W)=(k,W)$.
+Take $U\asymp\sqrt M$ with a common constant such that $|w|$ and
+the lengths of all intervals are bounded by $U$.
+
+Sum \eqref{eq:vdC} over $w$. In the term with exponent
+$\lambda=1/2^i$ we may replace $b_i$ by $w_1$.
+Its contribution to the original sum is bounded by
+\[
+ N^{o(1)}U^2(Q_i/U)^\lambda
+   \sum_{\substack{w_1\le U\\p\mid w_1\Rightarrow p\mid Q}}
+       w_1^{\lambda-1}
+ \le N^{o(1)}U^2(Q_i/U)^\lambda .
+\]
+Indeed, $\lambda\le1/2$ and
+$\prod_{p\mid Q}(1-p^{-1/2})^{-1}=N^{o(1)}$ by the bound on the
+number of distinct prime divisors of $Q$.
+For the remaining term and fixed $w_1$ we have
+\[
+ \sum_{s t\le U/w_1}\frac{(k,t)^a}{t^a}
+       \le N^{o(1)}(U/w_1)^{1-a},
+\]
+where $s,t$ are as in \eqref{eq:vdC}. Indeed, in summing over
+$t\le Z$ bound $(k,t)^a$ by the sum of $d^a$ over common divisors.
+Each $d\mid k$ contributes $O((Z/d)^{1-a})$.
+There are at most $N^{o(1)}$ such $d$ since $k\ne0$.
+Next $\sum_{s\le U}s^{a-1}\ll\log(2U)$ because each such $s$
+has the form $i^2 j^3$ and $a\le1/2$.
+Summing over $w_1$ with exponent $a-1$ again costs $N^{o(1)}$.
+This gives $N^{o(1)}U^{2-a}$. The number of possible forms is
+bounded. Together these estimates prove
+Lemma~\ref{lem:rootK}.\hfill$\square$
+
+\section{Regrouping primes and the lower bound}\label{sec:lower}
+
+Let $\psi\ge0$ be a fixed smooth function compactly supported in
+$(1,2)$ with integral 1. We use the rapid decay of
+$\Phi(y)=\int\psi(x)\etr(-xy)\,dx$ and its derivatives.
+
+\subsection{Two parts of the modulus and a common divisor}
+Let $G,\mathcal R_m$ be as in Section~\ref{sec:roots}. For fixed
+$c_0$ consider the sum
+\begin{equation}\label{eq:bilin}
+ T_{c_0}=\sum_{\substack{M<m\le 2M,\ r=c_0v\\
+                          v\le V,\ (m,r)=1}}
+ \alpha_m\sum_{b\bmod r}\beta_{r,b}
+   \sum_{\substack{n\equiv b\bmod r\\G(n)\equiv0\bmod m}}\psi(n/N),
+\end{equation}
+where $|\alpha_m|,\sum_b|\beta_{r,b}|\le N^{o(1)}$.
+Assume $N^{0.49}\le M\le N^{0.8}$, $c_0 V\le N$.
+Write $E_{c_0}$ for the difference between $T_{c_0}$ and the main
+term obtained by replacing the innermost sum by $N|\mathcal R_m|/(mr)$.
+
+For $r,r'$ with nonzero coefficients, $0<|h|\le r$,
+$0<|h'|\le r'$ and $h/r\ne h'/r'$, put
+\begin{equation}\label{eq:Qbilin}
+ Q=\lcm(r,r'),\qquad k=hQ/r-h'Q/r',\qquad
+ \Psi(m)=\etr\!\left(\frac{(hbQ/r-h'b'Q/r')\red m}{Q}\right).
+\end{equation}
+On invertible classes $\Psi$ factors over any decomposition of
+$Q$ into pairwise coprime factors.
+
+\begin{lem}\label{lem:CS}
+If for the parameters in \eqref{eq:Qbilin} the sum in \eqref{eq:K}
+has absolute value at most $MN^{-\gamma+o(1)}$ on any subinterval
+of $(M,2M]$, then
+\begin{equation}\label{eq:CS}
+ |E_{c_0}|^2\le N^{o(1)}\left(NM/c_0+(MV)^2N^{-\gamma}\right).
+\end{equation}
+If the conditions hold for $C/2<c_0\le C$, then
+\begin{equation}\label{eq:CSall}
+ \left(\sum_{C/2<c_0\le C}|E_{c_0}|\right)^2
+ \le N^{o(1)}\left(NMC+(MCV)^2N^{-\gamma}\right).
+\end{equation}
+\end{lem}
+\begin{proof}
+Apply Poisson summation on the class $n\bmod mr$ imposing both
+conditions at once. After subtracting the zero frequency and
+factoring out $\alpha_m$, for each pair $m,u$ with
+$u\in\mathcal R_m$ we are left with
+\[
+ \sum_{\substack{r=c_0v,\ v\le V\\(r,m)=1}}\sum_b\beta_{r,b}
+ \sum_{0<|h|\le r} C_m(r,h)
+       \etr\!\left(\frac{hu\red r}{m}+\frac{hb\red m}{r}\right),
+ \qquad C_m(r,h)=\frac{N}{mr}\Phi\!\left(\frac{Nh}{mr}\right).
+\]
+The total truncation error after all summations can be made
+$O(N^{-100})$ since $N/m\gg N^{0.2}$. Cauchy--Schwarz in $m,u$
+gives an outer factor of at most $MN^{o(1)}$ for the square.
+In the second factor keep all moduli in the interval and expand
+the squares. Crucially, there is now no restriction on the
+factorization of the modulus on the $m$ side.
+
+Using
+\[
+ |C_m(r,h)|+M|\partial_m C_m(r,h)|
+ \ll c_r(h)=\frac{N}{Mr}\left(1+\frac{N|h|}{Mr}\right)^{-4},
+ \qquad \sum_{h\ne0}c_r(h)\ll1 ,
+\]
+remove the smooth weights by partial summation. For distinct
+fractions this gives the sum \eqref{eq:K} with the parameters
+\eqref{eq:Qbilin}, $0<|k|\le2Q$. Summation over $h,h'$ costs
+$O(1)$ per pair of moduli, and there are at most $V^2$ pairs.
+This gives the second term of \eqref{eq:CS}.
+
+For equal fractions write $g=(r,r')$ and $h/r=h'/r'=j/g$.
+Comparison with an integral gives
+\[
+ \sum_{j\ne0}c_r(jr/g)c_{r'}(jr'/g)\ll\frac{N}{M}\frac{g}{rr'}.
+\]
+For $m,u$ use the trivial bound $MN^{o(1)}$.
+When $r=c_0 v$, $r'=c_0 v'$ we have
+\[
+ \sum_{v,v'\le V}\frac{(c_0v,c_0v')}{c_0^2 vv'}
+ =\frac1{c_0}\sum_{v,v'\le V}\frac{(v,v')}{vv'}
+ \ll\frac{\log^3(2V)}{c_0},
+\]
+by summing over the common divisor. This proves \eqref{eq:CS},
+which immediately gives \eqref{eq:CSall}.
+\end{proof}
+
+\subsection{Permutations within groups}
+Let $\mathcal P$ be a finite set of primes partitioned into groups.
+Associate a subset of marked primes with each object of nonnegative
+weight. For squarefree $d$ supported on $\mathcal P$, let $A_d$
+denote the total weight of objects for which all $p\mid d$ are marked.
+Write $r_d=A_d-Zg(d)$, where $Z\ge0$, $g$ is multiplicative and
+$0\le g(p)<1$. Define the type $T$ of $d$ by the counts of its
+prime divisors in each group. Write $d\in T$ if $d$ has type $T$,
+and $\omega_T=\omega(d)$.
+
+In each group replace the marked subset by a uniformly chosen subset
+of the same size, independently across groups. Use all choices with
+weights given by their probabilities. Denote the resulting quantities
+by $A'_d$. Set $g'(p)$ equal to the mean of $g$ over its group and
+extend multiplicatively. The weight of objects with no marks is
+unchanged.
+
+\begin{lem}\label{lem:perm}
+For $B_1=\sum_{p\in\mathcal P} g(p)$, $B_2=\sum_{p\in\mathcal P}g(p)^2$
+and any $D>1$ we have
+\begin{equation}\label{eq:perm}
+ \sum_{d<D}4^{\omega(d)}|A'_d-Zg'(d)|
+ \le\sum_{T:\min T<D}4^{\omega_T}\left|\sum_{d\in T}r_d\right|
+       +16Z e^{4B_1}B_2 .
+\end{equation}
+\end{lem}
+\begin{proof}
+The quantity $A'_d$ is constant on each type, and its sum over the
+entire type is preserved because the counts of marks determine the
+number of eligible subsets. Since $g'(d)$ is also constant on the
+type, the contribution of any part of a type cannot exceed that
+of the whole type. By the triangle inequality it remains to bound
+the total weighted difference between the sums of $g$ and $g'$ over
+types.
+
+In the product $\prod_p(1+4g(p)z_{i(p)})$, where $i(p)$ denotes the
+group, the coefficient of the monomial of type $T$ is
+$4^{\omega_T}\sum_{d\in T}g(d)$. Replace the product by the series
+$\exp(4\sum_p g(p)z_{i(p)})$. No coefficient decreases.
+The sum of the increments at $z_i=1$ for every $i$ is at most
+$8 B_2 e^{4B_1}$ since $x-\log(1+x)\le x^2/2$ for $x\ge0$.
+The same series results for $g'$, and averaging cannot increase
+the sum of squares. This proves the claim.
+\end{proof}
+
+\subsection{The initial sieve sequence}
+Put
+\begin{equation}\label{eq:theta}
+ \begin{gathered}
+  G_\pm(n)=n^2+n\pm1,\qquad F(n)=G_+(n)G_-(n),\\
+  \theta=0.2348,\qquad H=\lfloor N^\theta\rfloor,\qquad
+  Y=\exp(\sqrt L),\qquad D=N^{1.00177}.
+ \end{gathered}
+\end{equation}
+Define $g(p)$ as the proportion of roots of $F$ modulo $p$ and
+extend $g(d)$ multiplicatively to squarefree $d$.
+Always $g(p)<1$ since $F(0)=-1$. For odd primes the two factors
+have disjoint root sets. Lemma~\ref{lem:chi}, applied to two fixed
+nonprincipal characters, and Mertens' theorem give
+\begin{equation}\label{eq:dim}
+ \prod_{p<t}(1-g(p))\asymp(\log t)^{-2},\qquad
+ \prod_{w\le p<t}(1-g(p))^{-1}
+ \le\left(\frac{\log t}{\log w}\right)^2
+       \left(1+\frac{C_1}{\log w}\right)\quad(2\le w<t).
+\end{equation}
+Here $pg(p)=2+(\frac{-3}p)+(\frac5p)$ for $p\nmid30$.
+The interval condition in \eqref{eq:dim} persists after the
+removal of any primes.
+
+First require $p\nmid F(n)$ for $p\le Y$ and give each remaining
+$n$ the weight $\psi(n/N)$. Put $m_0=\prod_{p\le Y}(1-g(p))$,
+$Z=Nm_0$. The Bonferroni inequalities give pointwise upper and
+lower approximations to the indicator of the preliminary condition.
+Two consecutive orders near $h_0=(\log L)^2$ suffice.
+Each term is a signed sum of indicators of classes modulo
+$q\le Y^{h_0+2}=N^{o(1)}$, with all prime divisors of $q$ at most
+$Y$. Counting repetitions, there are at most
+$(1+4Y)^{h_0+2}=N^{o(1)}$ classes. The corresponding signed sums of
+densities equal $m_0(1+O(e^{-h_0}))$. Indeed, at order $j$ the
+sum of products of densities is at most $(\sum_{p\le Y}g(p))^j/j!$,
+where $\sum_{p\le Y}g(p)=O(\log L)$ and $m_0\asymp1/L$.
+
+Next mark the primes $Y<p\le H$ dividing $F(n)$.
+Intersect this range with $(2^j,2^{j+1}]$ to form the groups.
+Here $B_1=O(\log L)$ and $B_2\ll1/Y$.
+Replacing $g$ by $g'$ changes the product over all the groups by
+a factor of $1+O(1/Y)$. On any interval only the two incomplete
+groups can affect the first-order sum. A group meeting an endpoint
+$x\ge Y$ has mass $O(1/\log x)$ since $g(p)\le4/p$.
+Thus the dimension-two condition in \eqref{eq:dim} still holds for
+$g'$ with a constant independent of $N$.
+
+\subsection{Remainders over complete types}
+For $\min T<D$ the number of primes in $d\in T$ is $O(\sqrt L)$,
+so
+\[
+ \max T\le2^{\omega_T}\min T\le N^{1.00177+o(1)}.
+\]
+There are $O(L)$ groups, hence at most $N^{o(1)}$ types.
+For any single class $a\bmod q$ in the above approximations we
+shall prove
+\begin{equation}\label{eq:type}
+ \sum_{d\in T}\sum_{\substack{n\equiv a\bmod q\\d\mid F(n)}}\psi(n/N)
+ =\frac Nq\sum_{d\in T}g(d)+O(N^{0.99999+o(1)}).
+\end{equation}
+
+In each group number the positions to be filled with distinct
+primes from that group. Sum over all assignments, then divide by
+the product of the factorials of the numbers of positions in the
+groups. Assign a sign to each position to specify the neighbor.
+Add the resulting sums over all choices of signs since the two
+factors have disjoint roots modulo $p>Y$. The number of sign
+assignments and all the factorials in question are at most $N^{o(1)}$.
+
+The weight of a position is the logarithm of the largest prime in
+its group divided by $L$. It is at most $0.235$.
+The sum $\sigma$ of the weights differs from $\log d/L$ by $o(1)$
+uniformly in types and assignments. If $\sigma<0.9999$, ordinary
+counting in arithmetic progressions gives a total error
+$N^{0.9999+o(1)}$ since each $d$ has at most $4^{\omega_T}$ root
+classes. Henceforth suppose $0.9999\le\sigma\le1.00177+o(1)$.
+
+Choose a sign with the larger total weight. If its weight is at most
+$0.78$, take all positions of that sign for the product $m$.
+Otherwise take positions of that sign until their weight first
+reaches $0.54$. The sum $\mu$ of the selected weights is at most
+$0.775$ in the second case, and always $\mu\ge\sigma/2$.
+Writing $\lambda_1=\sigma-\mu$, we obtain for large $N$
+\[
+ \mu\ge0.49995,\qquad 0.219\le\lambda_1\le0.501 .
+\]
+Initially give each remaining position its own part. Merge two parts
+whenever their combined weight is at most $0.235$, continuing until
+no such pair remains. The resulting weights satisfy
+\[
+ y_1\ge\cdots\ge y_l>0,\quad
+ \sum y_i=\lambda_1,\qquad y_i\le0.235,\qquad l\le4 .
+\]
+The last inequality follows from $\lambda_1>0.235l/2$ when $l>1$.
+
+If $y_l\ge0.002$, take the last part for the product $v$.
+Otherwise $l\ge2$ and the preceding parts have weight greater than
+$0.233$, so there are at most two of them. In this case take the
+penultimate part. Let $z\ge0.002$ be the weight of the chosen part.
+The other parts together with $q$ form $c_0$. This entire partition
+precedes the assignment of the actual primes.
+
+Splitting $m,c_0,v$ into intervals whose endpoints have ratio 2
+gives the setting of \eqref{eq:bilin} with
+\begin{equation}\label{eq:sizes}
+ M=N^{\mu+o(1)},\qquad C=N^{\lambda_1-z+o(1)},\qquad
+ V=N^{z+o(1)},\qquad MC\le N^{0.99977+o(1)} .
+\end{equation}
+Include in $\alpha_m$ the number of assignments on the $m$ side.
+The coefficient $\beta_{c_0v,b}$ includes assignments at the remaining
+positions and the admissible classes modulo $c_0v$, including the
+original class modulo $q$. Here $(c_0,v)=1$ and $v$ is squarefree.
+The condition $(m,c_0v)=1$ ensures distinctness of the primes
+across the two sides. The coefficient bounds follow from the
+bounds on the number of permutations and classes. By the Chinese
+remainder theorem, on restoring all assignments and signs, the main
+term equals the main term on the right of \eqref{eq:type}.
+
+\subsection{Numerical checks of the exponents}
+In \eqref{eq:Qbilin} we have $Q=c_0\lcm(v,v')$. Split $Q$ into
+$b=l+1\le5$ pairwise coprime factors. Keep one factor for each fixed
+part. For the two free parts take $v$ and $v'/(v,v')$, as allowed
+by squarefreeness. Incorporate the modulus $q$ into one of the
+factors. Factors equal to 1 are allowed. List the upper bounds
+from $y_1,\ldots,y_l,z$ in decreasing order as $x_1,\ldots,x_b$.
+Then $Q_i\le N^{x_i+o(1)}$.
+
+Put $\gamma=0.00356$, $U_0=\mu/2\ge0.249975$.
+We need the inequalities
+\begin{equation}\label{eq:numbers}
+ (U_0-x_i)/2^i>\gamma,\qquad U_0/2^{b+1}>\gamma .
+\end{equation}
+For $i\le2$ and for the last inequality, $x_i\le0.235$ and $b\le5$
+suffice. If $z=y_l$ and $l\ge3$, then $x_3\le0.501/3$.
+For $l=2$ we have $\lambda_1\le0.47$. When $y_l<0.002$ there are
+at most two preceding parts and $\lambda_1<0.472$.
+Hence whenever $x_3\le0.501/3$ is not guaranteed, we have
+\[
+ U_0\ge(0.9999-0.472)/2,\qquad
+ (U_0-x_3)/8\ge(0.26395-0.235)/8>0.00356 .
+\]
+For the fourth and fifth factors, when present, $x_4\le0.501/3$
+and $x_5\le0.501/4$. Thus \eqref{eq:numbers} holds with a fixed
+margin. Lemma~\ref{lem:rootK} allows us to apply Lemma~\ref{lem:CS}
+with the stated $\gamma$. By \eqref{eq:CSall} and \eqref{eq:sizes}
+the square of the total error is bounded by
+\[
+ N^{o(1)}(N^{1.99977}+N^{2\cdot1.00177-0.00356})
+       \le N^{1.99998+o(1)}.
+\]
+The number of auxiliary partitions and assignments is $N^{o(1)}$,
+which proves \eqref{eq:type}.
+
+\subsection{Applying the lower-bound sieve}
+Reintroducing the two approximations to the preliminary sieve in
+the nonnegative sum over a type gives
+\[
+ \left|\sum_{d\in T}r_d\right|
+ \ll Z e^{-h_0}\sum_{d\in T}g(d)+N^{0.99999+o(1)}.
+\]
+Summing over types and applying \eqref{eq:perm} yields
+\begin{align*}
+ \sum_{d<D}4^{\omega(d)}|A'_d-Zg'(d)|
+ &\ll Z e^{4B_1}(e^{-h_0}+1/Y)+N^{0.99999+o(1)}
+ =o(N/L^2).
+\end{align*}
+We never need a small sum of absolute values of the original
+remainders over all $d<D$. Reassigning the marks is what enables
+us to use a level above $N$.
+
+Apply the Diamond--Halberstam--Richert lower-bound sieve in
+dimension two \cite[Ch.~9]{dhr}, \cite[\S4]{franze}.
+For completeness, under the dimension condition in \eqref{eq:dim},
+the weight of objects with no marks at $p<H+1$ is bounded below by
+\[
+ Z\prod_{Y<p\le H}(1-g'(p))
+   \left(f_2\!\left(\frac{\log D}{\log(H+1)}\right)-o(1)\right)
+       -2\sum_{d<D}4^{\omega(d)}|A'_d-Zg'(d)|.
+\]
+This form applies to nonnegative weights by linearity of the sieve
+inequalities. The function $f_2$ is continuous and positive above
+$\beta_2$. We use the tabulated bound $\beta_2<4.26646$ from
+\cite{booker}. Since
+\[
+ 4.26646\cdot0.2348=1.001764808<1.00177 ,
+\]
+the parameter stays bounded away from the threshold.
+By \eqref{eq:dim} and preservation of the empty set of marks we obtain
+\begin{equation}\label{eq:rough}
+ \card{N<n\le2N:\ p\nmid F(n)\text{ for all }p\le H}
+       \gg N/L^2 ,
+\end{equation}
+using the boundedness of $\psi$ to remove the weight.
+
+\subsection{Excluding an early large divisor}
+To obtain \eqref{eq:lower}, we must still show that a jump through
+$H$ is rare among inputs in \eqref{eq:rough}. At the first such
+jump, at step $k\le H$, some prime $p>H$ divides $F(n)$ and one of
+$k^2-3k+1$, $k^2+k+1$. Both numbers are nonzero and of size $O(H^2)$.
+Thus the set of possible $p$ has cardinality $O(H)$.
+The sum of their reciprocals is $o(1)$. Indeed, up to $H\log H$
+this follows from Mertens' theorem and beyond that point from
+the cardinality bound.
+
+For each such $p$ there are at most four classes $n\bmod p$.
+In each class retain only the requirement $l\nmid F(n)$ for
+primes $l\le N^{0.001}$. Apply \eqref{eq:big} on the progression
+modulo $p$ with sieve length $D_1=N^{0.1}$.
+We have $D_1^2\ll N/p$ since $p\ll H^2$. The denominator is at
+least half the full product $\prod_{l\le N^{0.001}}(1-g(l))^{-1}$.
+Indeed, in the normalized product each prime $l$ is chosen
+independently with probability $g(l)$, and the expected logarithm of
+the divisor is at most $4\sum_{l\le N^{0.001}}(\log l)/l\le0.005 L$.
+Apply Markov's inequality at the threshold $0.1L$.
+By \eqref{eq:dim} we obtain $O(N/(pL^2))$ inputs per class.
+Summing over $p$ leaves $o(N/L^2)$ exceptions.
+This completes the proof of Theorem~\ref{th:lower}.\hfill$\square$
+
+\section{The total loss criterion and its verification in Lean}
+
+Put $\Delta=S_T$ and let $j$ be the index of the last subtraction
+$d_j>1$, or zero if there is none. The next result gives an
+independently checkable version of the reduction from the original
+summary \cite{materials}, with explicit constants.
+
+\begin{thm}\label{th:actual}
+For each integer $B\ge1$ put $r=3B^2+1$ and
+$Q=3\prod_{i=1}^{r}(6i+1)$. Then
+\[
+ Bj\le(B+1)\Delta+B(Q+1).
+\]
+In particular, for $n\ge\max(4B+4,Q+2)$ the inequality
+$(2B+2)\Delta\le Bn^2$ suffices for $P(n)-1$ and $P(n)+1$ to be prime.
+\end{thm}
+
+\begin{proof}
+After $k$ subtractions write $t=n+k$, $C=C_{k+1}$, $v=C+t$.
+Mark the start and the positions immediately after each subtraction
+greater than 1. Suppose $g$ steps separate successive marks and
+the last subtraction is $d>1$. Then $v'=v+g+1-d$.
+Every divisor $e>1$ of $d$ is at least $g$. Otherwise $e$ steps
+earlier both the remaining fuel and the square of the clock value
+minus one would already have been divisible by $e$.
+Thus the height can increase only by one, and then $g=d=p$ is
+prime. In this case $C\equiv t\equiv\pm1\bmod p$ with the same sign,
+and $p\mid v^2-4$.
+
+Suppose a rise starts at $v\equiv2\bmod3$. If $p=3$, then
+$C\equiv t\equiv1\bmod3$. If $p\equiv2\bmod3$, then $p\ge5$
+and $3\mid C$, since otherwise 3 would have triggered a jump in
+the first three checks. In this case $t\equiv2\bmod3$.
+In both cases $C'=C+1-p\equiv2$ and $t'=t+p\equiv1\bmod3$.
+If positive fuel remains, the next subtraction is a multiple of
+three and the height immediately decreases by at least one.
+
+Retain levels $v\equiv2\bmod3$ for which no prime
+$p\equiv1\bmod3$ with $p\le6r+1$ divides $v^2-4$.
+Every $Q$ consecutive levels contain at least
+$W=\prod_{i=1}^r(6i-1)$ retained levels. Indeed, start with one
+class modulo 3. On multiplying the period by $6i+1$, a composite
+factor introduces no exclusions. A prime factor is coprime to the
+preceding period and excludes at most two extensions of each class.
+Induction on $i$ using $(6i+1)(6i+7)\le(6i+5)^2$ gives
+$Q^2\le9(6r+1)W^2$. By the choice of $r$ this implies $BQ\le6rW$.
+
+If the height after the last jump exceeds the initial height by
+$h>0$, consider the last rise from each of the first $h-1$ levels
+starting at the initial height. An immediate drop is impossible,
+since it would force another crossing of the same level.
+Thus every retained level requires $p-1\ge6r$.
+Distinct levels require distinct subtractions. Splitting the $h-1$
+levels into whole periods and a remainder gives
+$Bh\le\Delta+B(Q+1)$. For $h\le0$ this is immediate.
+Since $h=j-\Delta$, the first claim follows.
+
+Finally, $(2B+2)(n+Q+2)\le n^2$ under the stated bounds.
+We obtain $(2B+1)\Delta+B(n+Q+2)\le Bn^2$, hence
+$n^2-1-j-\Delta\ge n$. After the last jump the remainder passes
+through every value from $n$ down to 1. Thus neither neighbor of
+the center has a divisor between 2 and $n$. Both are below $(n+1)^2$.
+\end{proof}
+
+\begin{cor}
+If $\liminf_{n\to\infty}\Delta(n)/n^2<1/2$, there are infinitely
+many twin primes.
+\end{cor}
+\begin{proof}
+Choose $B$ so that $B/(2B+2)$ exceeds the lower limit.
+Theorem~\ref{th:actual} applies for arbitrarily large $n$.
+For these inputs the smaller member $P(n)-1$ of the pair exceeds $n$.
+\end{proof}
+
+\begin{rem}
+The file \leanname{TwinReduction.lean} expresses the condition
+in integers as \leanname{BelowHalf}. It requires a single choice
+of $B>0$ for all lower bounds on $n$.
+The theorem \leanname{twins_of_below_half} proves the corollary
+under this explicit assumption. In addition,
+\leanname{last_event_data} gives $38j\le45\Delta+132$.
+For this estimate a rise without an immediate descent at levels
+$0,1\bmod3$ requires a loss of at least 4 and 2, respectively.
+At level $2\bmod3$ it requires at least 6, and at least 12 when
+$7\nmid v^2-4$. The sum over 21 levels is 114.
+If $F(x)$ sums these costs for $0\le v<x$, enumeration of 21 residues
+gives $0\le114x-21F(x)\le282$. Excluding the last rise gives
+$114(j-\Delta)\le21\Delta+396$. In particular, for $n\ge144$ it
+suffices to have $11\Delta\le5n^2$. The existence of an unbounded
+family of such inputs remains open.
+\end{rem}
+
+\section{Scope and reproducibility}\label{sec:end}
+
+Define $A(N,X)=\card{N<n\le2N:M(n)\le X}$.
+Let $B(N,X)$ count those same inputs for which at least one
+subtraction greater than 1 occurred after the first $X^2$ steps.
+Here $X$ is an integer. When $X^3+2N+1\le N^2$ and $N\ge2$,
+we have the arithmetic implication
+\begin{equation}\label{eq:gap}
+ B(N,X)<A(N,X)
+ \quad\Longrightarrow\quad
+ \exists p>N\quad p,\ p+2\ \text{both prime}.
+\end{equation}
+Indeed, for an input counted by the difference, the first $X^2$
+steps consume at most $X^3$. At least $n$ unit steps then remain
+before the remainder reaches zero. Any divisor between 2 and $n$
+of either neighbor of the final center would prevent at least one
+of those unit steps. Both neighbors are below $(n+1)^2$, hence prime.
+When the full LCM is small, every input counted by $B(N,X)$ has an
+active cycle. Otherwise the projection would reproduce the entire
+path and all subtractions after $X^2$ would equal 1.
+
+In Lean the implication \eqref{eq:gap} is named
+\leanname{pair_from_finite_gap}. The theorem \leanname{twins_of_gap}
+deduces the infinitude of the pairs from the existence of arbitrarily
+large $N$ satisfying the premise of \eqref{eq:gap} and the bound on
+$X$. Another theorem, \leanname{twins_of_windows}, uses an unbounded
+sequence of inputs as in Proposition~\ref{prop:window}.
+Both hypotheses are explicit in the respective theorem types.
+For $N=9$, $X=3$ the kernel checks $A=4$, $B=0$.
+The file uses Lean 4.22.0 with the \leanname{Init} library.
+It does not include the external proof of the result on zeros of
+$L$-functions.
+
+The finite enumeration of Section~\ref{sec:finite} comes with a main
+JavaScript program and a separate cross-check. The script
+\leanname{check_tilt.py} checks \eqref{eq:pi} by exhaustive
+enumeration of small models and tests finite instances of
+\eqref{eq:smallroot}. The script \leanname{check_vdc.py} checks
+rational margins, cancellation among shifts and permutation of marks.
+These checks do not establish the asymptotic estimates.
+
+\begin{openq}
+Do arbitrarily large $N$ satisfy \eqref{eq:wanted}?
+Even a positive answer for the full LCM would imply infinitely many
+twin primes. Upper bounds on the number of exceptions alone cannot
+guarantee that the number of inputs with small LCM exceeds the number
+of exceptions.
+\end{openq}
+
+\clearpage
+\begin{thebibliography}{99}
+\bibitem{materials}
+\emph{The GCD recurrence and twin primes}. Original research status
+summary and collected research materials on twin primes.
+Unpublished manuscript and computational supplements supplied for
+this investigation.
+
+\bibitem{cloitre}
+B.~Cloitre. \emph{10 conjectures in additive number theory}.
+\urlname{https://arxiv.org/abs/1101.4274}{arXiv:1101.4274}.
+
+\bibitem{harcos}
+G.~Harcos. \emph{The additive and multiplicative large sieve inequality}.
+\urlname{https://www.renyi.hu/~gharcos/large_sieve.pdf}{Lecture notes},
+Theorem~1.
+
+\bibitem{grh}
+L.~Alpöge. \urlname{https://alpo.ge/remark.pdf}{Announcement of a proof
+of the Riemann hypothesis}, 2026. See also
+\urlname{https://leanprover-community.github.io/blog/posts/riemann-hypothesis/}{Lean verification of the Riemann Hypothesis},
+Lean FRO and Mathlib, 2026.
+
+\bibitem{mit}
+A.~V.~Sutherland. \emph{Verification files for the Lean proof of the
+Riemann Hypothesis}. \urlname{https://math.mit.edu/~drew/grh/}{MIT}, 2026.
+The third verified statement concerns Dirichlet characters.
+
+\bibitem{irving}
+A.~J.~Irving. \emph{The divisor function in arithmetic progressions
+to smooth moduli}. \urlname{https://arxiv.org/abs/1403.8031}{arXiv:1403.8031}.
+
+\bibitem{wu}
+J.~Wu, P.~Xi, with an appendix by W.~Sawin.
+\emph{Arithmetic exponent pairs for algebraic trace functions and
+applications}. \urlname{https://arxiv.org/abs/1603.07060}{arXiv:1603.07060}.
+
+\bibitem{weil}
+T.~Cochrane, C.~Pinner.
+\emph{Using Stepanov's method for exponential sums involving rational
+functions}. \urlname{https://www.math.ksu.edu/~cochrane/research/stepmix.pdf}{Full text},
+(1.1)--(1.4).
+
+\bibitem{dhr}
+H.~G.~Diamond, H.~Halberstam, with an appendix by W.~F.~Galway.
+\emph{A Higher-Dimensional Sieve Method}. Cambridge Tracts in
+Mathematics~177, Cambridge University Press, 2008.
+\urlname{https://www.cambridge.org/core/books/abs/higherdimensional-sieve-method/sieve-method-for-1/5A00D3EA4C00B3B10D3CB8521D68D10C}{Chapter~9}.
+
+\bibitem{franze}
+C.~S.~Franze, P.~H.~Kao. \emph{Almost-prime values of reducible
+polynomials at prime arguments}.
+\urlname{https://arxiv.org/abs/1812.11280}{arXiv:1812.11280}, \S4.
+
+\bibitem{booker}
+A.~R.~Booker, T.~D.~Browning. \emph{Square-free values of reducible
+polynomials}. \urlname{https://arxiv.org/abs/1511.00601}{arXiv:1511.00601}.
+We use the \urlname{https://arxiv.org/src/1511.00601v3/anc/dhr.html}{table of
+parameters $\alpha_\kappa,\beta_\kappa$} for $\kappa=2$.
+\end{thebibliography}
+
+\end{document}

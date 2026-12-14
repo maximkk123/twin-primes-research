@@ -4,6 +4,8 @@
 
 ## Reading guide
 
+- [Article in XeLaTeX](LCM_Twins.tex). Section 1 states the lower bound sought in (1.5) and the shorter interval result in (1.6). Section 9 treats total loss. The source uses AMS article style, CM Unicode, fontspec, Babel and hyperref.
+- [Research notes, opening pages](notes/001-005.md) · [Lean criteria](notes/565-568.md) · [Remaining gap and finite examples](notes/591-593.md) · [Sources](notes/594-600.md).
 - [Lean development](TwinReduction.lean) and [record of the Lean check](Lean_check.txt). Run `lean TwinReduction.lean` from the repository root with the pinned toolchain. Mathlib is unnecessary. The file uses zero-based indexing, so `fuel n j` is the remainder after $j$ subtractions.
 - [Guide to the 30 finite checks](experiments/README.md) with program names, options and interpretation. The largest completed enumeration covered $K=28$. Its [recorded output](experiments/results/levels-28.txt) lists 53,902,880,705 proposed continuations and zero surviving paths at the cutoff. The incomplete run at $K=30$ contributes no result.
 
